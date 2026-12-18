@@ -1280,8 +1280,6 @@
         </div>
         <ol id="hs-list" class="leaderboard-list"></ol>
       </div>
-
-      <button id="btn-hs-screenshot" type="button" class="btn btn-green">📸 SCREENSHOT</button>
     </section>
 
     <!-- ==================== SCREEN 5: GAMEPLAY ==================== -->
@@ -1339,6 +1337,11 @@
           ★ NEW HIGH SCORE! ★
         </div>
 
+        <div class="result-actions">
+          <button id="btn-result-highscore" type="button" class="btn btn-green">★ HIGHSCORE</button>
+          <button id="btn-result-restart" type="button" class="btn btn-primary">↻ RESTART</button>
+        </div>
+
         <div class="retro-panel result-portrait-box">
           <canvas id="result-canvas" class="pixel-art" width="152" height="152"></canvas>
         </div>
@@ -1360,11 +1363,6 @@
             <span class="res-label">HIGH SCORE (#1)</span>
             <span id="res-best" class="res-val gold">G.A 24.342s</span>
           </div>
-        </div>
-
-        <div class="result-actions">
-          <button id="btn-result-restart" type="button" class="btn btn-primary">↻ RESTART</button>
-          <button id="btn-result-highscore" type="button" class="btn btn-green">★ HIGHSCORE</button>
         </div>
       </div>
     </section>
@@ -1507,7 +1505,7 @@
         }
       ];
 
-      const STORAGE_KEY = 'tobys_santa_run_scores_v1';
+      const STORAGE_KEY = 'tobys_santa_run_scores_v2';
       const LOGO_CANDIDATES = [
         'Gemini_Generated_Image_153e1dbe1d2bbba5_2.png',
         'Gemini_Generated_Image_153e1dbe1d2bbba5.png',
@@ -2420,24 +2418,13 @@
       /* =========================================================================
          5. LEADERBOARD STORAGE
          ========================================================================= */
-      const DEFAULT_SCORES = [
-        { name: 'G.A',     time: 24.342 },
-        { name: 'Stigas',  time: 25.118 },
-        { name: 'TBM',     time: 25.890 },
-        { name: 'Geir',    time: 26.415 },
-        { name: 'Matias',  time: 27.084 },
-        { name: 'Jan E',   time: 27.650 },
-        { name: 'Snowman', time: 28.210 },
-        { name: 'Steffen', time: 29.045 },
-        { name: 'Ole',     time: 30.120 }
-      ];
-
       function loadScores() {
         try {
+          localStorage.removeItem('tobys_santa_run_scores_v1');
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed) && parsed.length > 0) {
+            if (Array.isArray(parsed)) {
               return parsed
                 .filter((x) => x && typeof x.name === 'string' && typeof x.time === 'number' && isFinite(x.time))
                 .sort((a, b) => a.time - b.time)
@@ -2445,7 +2432,7 @@
             }
           }
         } catch (_) {}
-        return DEFAULT_SCORES.map((s) => ({ name: s.name, time: s.time }));
+        return [];
       }
 
       function saveScore(name, time) {
@@ -2471,6 +2458,15 @@
         if (!listEl) return;
         const scores = loadScores();
         listEl.innerHTML = '';
+        if (scores.length === 0) {
+          const emptyLi = document.createElement('li');
+          emptyLi.className = 'hs-row';
+          emptyLi.style.justifyContent = 'center';
+          emptyLi.style.color = 'var(--text-dim)';
+          emptyLi.textContent = 'NO SCORES YET — RUN TO SET #1!';
+          listEl.appendChild(emptyLi);
+          return;
+        }
         scores.forEach((entry, idx) => {
           const li = document.createElement('li');
           li.className = 'hs-row' + (idx === 0 ? ' top1' : '');
@@ -3294,12 +3290,100 @@
           }
 
           // Pixel Moon
+          const moonX = W - 62;
+          const moonY = 54;
+          const moonR = 28;
+
+          // Soft outer glow halo
+          ctx.fillStyle = 'rgba(254, 240, 138, 0.14)';
+          ctx.beginPath();
+          ctx.arc(moonX, moonY, moonR + 12, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = 'rgba(254, 240, 138, 0.22)';
+          ctx.beginPath();
+          ctx.arc(moonX, moonY, moonR + 5, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Bold cartoon outline & warm yellow body
+          ctx.fillStyle = '#0b1026';
+          ctx.beginPath();
+          ctx.arc(moonX, moonY, moonR + 3, 0, Math.PI * 2);
+          ctx.fill();
+
           ctx.fillStyle = '#fef08a';
-          ctx.fillRect(W - 62, 24, 24, 24);
-          ctx.fillStyle = '#fde047';
-          ctx.fillRect(W - 58, 28, 16, 16);
-          ctx.fillStyle = '#0f1b42';
-          ctx.fillRect(W - 46, 26, 10, 14);
+          ctx.beginPath();
+          ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Golden lower-right shading crescent (clipped inside moon)
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
+          ctx.clip();
+
+          ctx.fillStyle = '#facc15';
+          ctx.beginPath();
+          ctx.arc(moonX + 7, moonY + 7, moonR, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#fef08a';
+          ctx.beginPath();
+          ctx.arc(moonX - 4, moonY - 4, moonR - 2, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Bright cartoon highlight on top-left
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.ellipse(moonX - 11, moonY - 12, 8, 4, -0.65, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Cartoony craters
+          const craters = [
+            { dx: -14, dy: 4, r: 5 },
+            { dx: 13, dy: -11, r: 4.5 },
+            { dx: 14, dy: 9, r: 3.5 },
+            { dx: -5, dy: 16, r: 3 }
+          ];
+          for (let c = 0; c < craters.length; c++) {
+            const cr = craters[c];
+            ctx.fillStyle = '#eab308';
+            ctx.beginPath();
+            ctx.arc(moonX + cr.dx, moonY + cr.dy, cr.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#fde047';
+            ctx.beginPath();
+            ctx.arc(moonX + cr.dx + 1, moonY + cr.dy + 1, Math.max(1, cr.r - 1.5), 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+
+          // Cheerful cartoony face (eyes, rosy cheeks & smile)
+          ctx.fillStyle = '#1e293b';
+          ctx.beginPath();
+          ctx.arc(moonX - 8, moonY - 2, 3, 0, Math.PI * 2);
+          ctx.arc(moonX + 6, moonY - 2, 3, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Eye sparkles
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(moonX - 9, moonY - 4, 2, 2);
+          ctx.fillRect(moonX + 5, moonY - 4, 2, 2);
+
+          // Rosy cheeks
+          ctx.fillStyle = 'rgba(255, 117, 143, 0.55)';
+          ctx.beginPath();
+          ctx.ellipse(moonX - 13, moonY + 4, 4, 2.2, 0, 0, Math.PI * 2);
+          ctx.ellipse(moonX + 11, moonY + 4, 4, 2.2, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Smile
+          ctx.strokeStyle = '#1e293b';
+          ctx.lineWidth = 2.2;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.arc(moonX - 1, moonY + 3, 6, 0.15 * Math.PI, 0.85 * Math.PI);
+          ctx.stroke();
+
           ctx.restore();
         }
 
@@ -3754,6 +3838,14 @@
 
         const scores = loadScores().slice(0, fromResult ? 7 : 10);
         listEl.innerHTML = '';
+        if (scores.length === 0) {
+          const emptyLi = document.createElement('li');
+          emptyLi.className = 'ss-row';
+          emptyLi.style.justifyContent = 'center';
+          emptyLi.style.color = 'var(--text-dim)';
+          emptyLi.textContent = 'NO SCORES YET';
+          listEl.appendChild(emptyLi);
+        }
         scores.forEach((entry, idx) => {
           const li = document.createElement('li');
           const topCls = idx === 0 ? ' top1' : (idx === 1 ? ' top2' : (idx === 2 ? ' top3' : ''));
@@ -3982,55 +4074,60 @@
           audio.playClick();
           showScreen('menu');
         });
-        document.getElementById('btn-hs-screenshot').addEventListener('click', () => {
-          audio.playClick();
-          openScreenshotMode(false);
-        });
         document.getElementById('btn-game-exit').addEventListener('click', () => {
           audio.playClick();
           game.phase = 'idle';
+          setControlsLocked(false);
+          document.getElementById('final-stretch-banner').classList.remove('show');
           showScreen('menu');
         });
         document.getElementById('btn-result-back').addEventListener('click', () => {
           audio.playClick();
           showScreen('menu');
         });
-        document.getElementById('btn-result-restart').addEventListener('click', () => {
-          audio.playClick();
-          startRace();
-        });
         document.getElementById('btn-result-highscore').addEventListener('click', () => {
           audio.playClick();
           showScreen('highscore');
         });
-        document.getElementById('screenshot-overlay').addEventListener('click', () => {
-          closeScreenshotMode();
+        document.getElementById('btn-result-restart').addEventListener('click', () => {
+          audio.playClick();
+          startRace();
         });
 
-        // Arcade controls (instant pointerdown for low-latency mobile multi-touch)
-        const bindCtrl = (id, fn) => {
+        const ssOverlay = document.getElementById('screenshot-overlay');
+        if (ssOverlay) {
+          ssOverlay.addEventListener('click', () => {
+            closeScreenshotMode();
+          });
+        }
+
+        // Responsive A / JUMP / B Arcade Controls (instant pointerdown + visual press state)
+        const bindControlBtn = (id, handler) => {
           const el = document.getElementById(id);
+          if (!el) return;
           el.addEventListener('pointerdown', (e) => {
             e.preventDefault();
             el.classList.add('pressed');
-            fn();
+            handler();
           });
-          const rel = () => el.classList.remove('pressed');
-          el.addEventListener('pointerup', rel);
-          el.addEventListener('pointercancel', rel);
-          el.addEventListener('pointerleave', rel);
+          const release = () => el.classList.remove('pressed');
+          el.addEventListener('pointerup', release);
+          el.addEventListener('pointercancel', release);
+          el.addEventListener('pointerleave', release);
         };
-        bindCtrl('ctrl-a', () => handleStepInput('A'));
-        bindCtrl('ctrl-jump', () => handleJumpInput());
-        bindCtrl('ctrl-b', () => handleStepInput('B'));
 
-        // Desktop keyboard support
+        bindControlBtn('ctrl-a', () => handleStepInput('A'));
+        bindControlBtn('ctrl-b', () => handleStepInput('B'));
+        bindControlBtn('ctrl-jump', () => handleJumpInput());
+
+        // Desktop Keyboard Support
         window.addEventListener('keydown', (e) => {
-          if (e.repeat) return;
-          if (currentScreen !== 'game') return;
+          if (currentScreen !== 'game' || e.repeat) return;
           if (e.code === 'KeyA' || e.code === 'ArrowLeft') {
+            e.preventDefault();
             handleStepInput('A');
           } else if (e.code === 'KeyB' || e.code === 'KeyD' || e.code === 'ArrowRight') {
+            e.preventDefault();
             handleStepInput('B');
           } else if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
             e.preventDefault();
@@ -4038,27 +4135,10 @@
           }
         });
 
-        // Mobile pinch-to-zoom & double-tap zoom lockdown (exempting .ctrl-btn & scrollable list)
-        const isCtrl = (t) => t && t.closest && t.closest('.ctrl-btn');
-        const isScrollList = (t) => t && t.closest && t.closest('.leaderboard-list');
-
-        ['gesturestart', 'gesturechange', 'gestureend'].forEach((ev) => {
-          document.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
-        });
-        document.addEventListener('touchstart', (e) => {
-          if (e.touches.length > 1 && !isCtrl(e.target)) {
-            e.preventDefault();
-          }
-        }, { passive: false });
-        document.addEventListener('touchmove', (e) => {
-          if (e.touches.length > 1 || (!isScrollList(e.target) && !isCtrl(e.target))) {
-            e.preventDefault();
-          }
-        }, { passive: false });
-
+        // Mobile Pinch & Double-Tap Zoom Lockdown (exempting controls & leaderboard scroll)
         let lastTouchEnd = 0;
         document.addEventListener('touchend', (e) => {
-          if (isCtrl(e.target)) return;
+          if (e.target && e.target.closest('.ctrl-btn, .leaderboard-list')) return;
           const now = Date.now();
           if (now - lastTouchEnd <= 300) {
             e.preventDefault();
@@ -4066,14 +4146,17 @@
           lastTouchEnd = now;
         }, { passive: false });
 
-        document.addEventListener('dblclick', (e) => {
-          if (!isCtrl(e.target)) e.preventDefault();
+        document.addEventListener('touchmove', (e) => {
+          if (e.touches && e.touches.length > 1) {
+            e.preventDefault();
+          }
         }, { passive: false });
 
-        document.addEventListener('wheel', (e) => {
-          if (e.ctrlKey) e.preventDefault();
-        }, { passive: false });
+        ['gesturestart', 'gesturechange', 'gestureend'].forEach((evt) => {
+          document.addEventListener(evt, (e) => e.preventDefault(), { passive: false });
+        });
 
+        // Responsive Canvas & Fullscreen Resize Handlers
         const handleViewportResize = () => {
           resizeSnow();
           if (currentScreen === 'game') resizeGameCanvas();
@@ -4086,18 +4169,16 @@
         document.addEventListener('webkitfullscreenchange', handleViewportResize);
       }
 
-      function boot() {
+      window.onload = function () {
         initWorldDecor();
         initGameLogo();
-        bindEvents();
-        resizeSnow();
         buildCharGrid();
         renderHighScoreList();
+        resizeSnow();
+        bindEvents();
         autoStartMenuMusic();
         startMainLoop();
-      }
-
-      window.addEventListener('load', boot);
+      };
     })();
   </script>
 </body>
