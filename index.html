@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#050814" />
   <title>Tobys Santa Run</title>
   <style>
     :root {
@@ -34,6 +38,7 @@
       padding: 0;
       width: 100%;
       height: 100%;
+      height: 100dvh;
       background: #050814;
       color: var(--text);
       font-family: var(--font-pixel);
@@ -62,6 +67,18 @@
       border-left: 3px solid #070a18;
       border-right: 3px solid #070a18;
       box-shadow: 0 0 40px rgba(0, 0, 0, 0.85);
+    }
+
+    @media (max-width: 600px), (hover: none) and (pointer: coarse) {
+      #app-shell {
+        width: 100vw;
+        max-width: 100%;
+        height: 100dvh;
+        max-height: none;
+        border-left: none;
+        border-right: none;
+        box-shadow: none;
+      }
     }
 
     /* Ambient Falling Snow Canvas */
@@ -1274,7 +1291,7 @@
         <div class="hud-left">
           <div class="hud-char-row">
             <div id="hud-char-name" class="hud-char-name">GEIR</div>
-            <div id="hud-dist-val" class="hud-dist-val">0m / 330m</div>
+            <div id="hud-dist-val" class="hud-dist-val">0m / 660m</div>
           </div>
           <div class="progress-track">
             <div id="hud-progress-fill" class="progress-fill"></div>
@@ -1290,7 +1307,7 @@
 
       <div class="game-canvas-wrap">
         <canvas id="game-canvas"></canvas>
-        <div id="final-stretch-banner">⚡ FINAL 100m! FASTER PRESENTS! ⚡</div>
+        <div id="final-stretch-banner">⚡ FINAL 100m! FASTER SNOWBALLS! ⚡</div>
         <div id="game-overlay-msg"></div>
       </div>
 
@@ -1501,155 +1518,167 @@
          3. 3-SONG 128-STEP AMIGA MOD MUSIC ENGINE + SFX
          ========================================================================= */
       const NOTE_FREQ = {
-        C2: 65.41,  D2: 73.42,  E2: 82.41,  F2: 87.31,  G2: 98.00,  A2: 110.00, B2: 123.47,
+        C2: 65.41,  D2: 73.42,  E2: 82.41,  F2: 87.31,  Fs2: 92.50, G2: 98.00,  Gs2: 103.83, A2: 110.00, Bb2: 116.54, B2: 123.47,
         C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, Fs3: 185.00, G3: 196.00, Gs3: 207.65, A3: 220.00, Bb3: 233.08, B3: 246.94,
         C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, Fs4: 369.99, G4: 392.00, Gs4: 415.30, A4: 440.00, Bb4: 466.16, B4: 493.88,
-        C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, Fs5: 739.99, G5: 783.99, A5: 880.00, B5: 987.77,
-        C6: 1046.50
+        C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, Fs5: 739.99, G5: 783.99, Gs5: 830.61, A5: 880.00, Bb5: 932.33, B5: 987.77,
+        C6: 1046.50, D6: 1174.66, E6: 1318.51
       };
 
       const parseSteps = (str) => str.trim().split(/\s+/).map((v) => (v === '.' ? null : v));
 
       const SONGS = [
         {
-          // Song 1: Pastoral Amiga "The Settlers"-inspired medieval village flute & lute (D Dorian / F Major, 114 BPM)
+          // Song 1: Pastoral Amiga "The Settlers" Medieval Village (108 BPM, D Dorian)
+          // Gentle wooden recorder/flute, sparse plucked lute, warm acoustic wood bass, soft tabor drum
           label: '♫ 1',
           title: '♫ 1: SETTLERS VILLAGE',
-          bpm: 114,
+          bpm: 108,
           leadType: 'flute',
+          accompType: 'lute',
+          bassType: 'wood',
+          percType: 'folk',
           lead: parseSteps(`
-            D5 . F5 . A5 . G5 F5 E5 . C5 . D5 . . .
-            D5 . F5 . G5 . A5 G5 F5 . E5 . D5 . . .
-            F5 . A5 . C6 . Bb4 A4 G5 . E5 . C5 . . .
-            D5 . E5 . F5 . G5 F5 E5 . C5 . D5 . . .
-            A5 . G5 . F5 . E5 D5 E5 . G5 . A5 . . .
-            G5 . F5 . E5 . D5 C5 D5 . F5 . A5 . . .
+            D5 . . F5 A5 . G5 F5 E5 . C5 . D5 . . .
+            D5 . . F5 G5 . A5 G5 F5 . E5 . D5 . . .
+            F5 . . A5 C6 . Bb5 A5 G5 . E5 . C5 . . .
+            D5 . E5 F5 G5 . F5 E5 C5 . E5 . D5 . . .
+            A5 . . G5 F5 . E5 D5 E5 . G5 . A5 . . .
+            G5 . . F5 E5 . D5 C5 D5 . F5 . A5 . . .
             F5 . A5 . G5 . F5 E5 C5 . E5 . G5 . . .
-            F5 . E5 . D5 . C5 E5 D5 . . . D5 . . .
+            F5 . E5 D5 C5 . E5 . D5 . . . . . . .
           `),
-          lute: parseSteps(`
-            D4 A4 F4 A4 D4 A4 F4 A4 C4 G4 E4 G4 D4 A4 F4 A4
-            D4 A4 F4 A4 G4 D5 B4 D5 F4 C5 A4 C5 D4 A4 F4 A4
-            F4 C5 A4 C5 F4 C5 A4 C5 C4 G4 E4 G4 C4 G4 E4 G4
-            D4 A4 F4 A4 G4 D5 B4 D5 C4 G4 E4 G4 D4 A4 F4 A4
-            D4 A4 F4 A4 D4 A4 F4 A4 C4 G4 E4 G4 A3 E4 C4 E4
-            G3 D4 B3 D4 C4 G4 E4 G4 D4 A4 F4 A4 D4 A4 F4 A4
-            F4 C5 A4 C5 G4 D5 B4 D5 C4 G4 E4 G4 C4 G4 E4 G4
-            D4 A4 F4 A4 C4 G4 E4 G4 D4 A4 F4 A4 D4 A4 F4 .
+          accomp: parseSteps(`
+            . . A4 . F4 . A4 . . . G4 . F4 . A4 .
+            . . A4 . . . B4 . . . A4 . F4 . A4 .
+            . . C5 . A4 . C5 . . . G4 . E4 . G4 .
+            . . A4 . . . B4 . . . G4 . F4 . A4 .
+            . . A4 . F4 . A4 . . . G4 . E4 . A4 .
+            . . B4 . . . G4 . . . A4 . F4 . A4 .
+            . . C5 . . . B4 . . . G4 . E4 . G4 .
+            . . A4 . . . G4 . F4 . A4 . D5 . . .
           `),
           bass: parseSteps(`
-            D2 . . . D3 . . . C2 . . . D2 . . .
+            D2 . . . . . A2 . C2 . . . D2 . . .
             D2 . . . G2 . . . F2 . . . D2 . . .
-            F2 . . . F3 . . . C2 . . . C3 . . .
+            F2 . . . . . C3 . C2 . . . G2 . . .
             D2 . . . G2 . . . C2 . . . D2 . . .
             D2 . . . A2 . . . C2 . . . A2 . . .
             G2 . . . C2 . . . D2 . . . A2 . . .
-            F2 . . . G2 . . . C2 . . . C3 . . .
+            F2 . . . G2 . . . C2 . . . G2 . . .
             D2 . . . C2 . . . D2 . A2 . D2 . . .
           `),
           perc: parseSteps(`
-            K . T . S . T . K . T . S . T .
-            K . T . S . T . K . T K S . T .
-            K . T . S . T . K . T . S . T .
-            K . T . S . T . K . T K S . T .
-            K . T . S . T . K . T . S . T .
-            K . T . S . T . K . T K S . T .
-            K . T . S . T . K . T . S . T .
-            K . T . S . T . K . S . K . T .
+            K . . . S . T . K . . T S . . .
+            K . . . S . T . K . T . S . T .
+            K . . . S . T . K . . T S . . .
+            K . . . S . T . K . T . S . T .
+            K . . . S . T . K . . T S . . .
+            K . . . S . T . K . T . S . T .
+            K . . . S . T . K . . T S . . .
+            K . . . S . T . K . S . K . . .
           `)
         },
         {
-          // Song 2: Bouncy 16-bit winter arcade sleigh bells & celesta (G Major, 118 BPM)
+          // Song 2: High-Energy 16-Bit Arcade Xmas Rave (134 BPM, C Major)
+          // Punchy chiptune square lead, bouncy off-beat bell stabs, octave-pumping synth bass, 4-on-the-floor arcade drums
           label: '♫ 2',
-          title: '♫ 2: NORDIC SLEIGH',
-          bpm: 118,
-          leadType: 'celesta',
+          title: '♫ 2: SANTA JINGLE RAVE',
+          bpm: 134,
+          leadType: 'chip',
+          accompType: 'stabs',
+          bassType: 'octave',
+          percType: 'arcade',
           lead: parseSteps(`
-            G5 . B5 . D5 . G5 . A5 . Fs5 . G5 . . .
-            E5 . G5 . C6 . B5 A5 G5 . Fs5 . D5 . . .
-            G5 . B5 . D5 . G5 . A5 . B5 . C6 . . .
-            B5 . A5 . G5 . Fs5 . G5 . . . . . . .
-            D5 . G5 . B5 . A5 G5 E5 . A5 . C6 . . .
-            Fs5 . A5 . D5 . Fs5 . G5 . B5 . D5 . . .
-            C6 . B5 . A5 . G5 . Fs5 . E5 . D5 . . .
-            G5 . A5 . B5 . A5 Fs5 G5 . . . G5 . . .
+            E5 . E5 . E5 . . . E5 . E5 . E5 . . .
+            E5 . G5 . C5 . D5 . E5 . . . . . . .
+            F5 . F5 . F5 . F5 . F5 . E5 . E5 . E5 E5
+            E5 . D5 . D5 . E5 . D5 . . . G5 . . .
+            C6 . B5 . A5 . G5 . E5 . G5 . C6 . . .
+            A5 . C6 . B5 . A5 . G5 . E5 . D5 . . .
+            F5 . A5 . G5 . F5 . E5 . G5 . C5 . E5 .
+            D5 . F5 . B4 . D5 . C5 . . . C6 . . .
           `),
-          lute: parseSteps(`
-            G4 D5 B4 D5 G4 D5 B4 D5 D4 A4 Fs4 A4 G4 D5 B4 D5
-            C4 G4 E4 G4 C4 G4 E4 G4 D4 A4 Fs4 A4 D4 A4 Fs4 A4
-            G4 D5 B4 D5 G4 D5 B4 D5 C4 G4 E4 G4 C4 G4 E4 G4
-            D4 A4 Fs4 A4 D4 A4 Fs4 A4 G4 D5 B4 D5 G4 D5 B4 .
-            G4 D5 B4 D5 G4 D5 B4 D5 C4 G4 E4 G4 C4 G4 E4 G4
-            D4 A4 Fs4 A4 D4 A4 Fs4 A4 G4 D5 B4 D5 G4 D5 B4 D5
-            C4 G4 E4 G4 A3 E4 C4 E4 D4 A4 Fs4 A4 D4 A4 Fs4 A4
-            G4 D5 B4 D5 D4 A4 Fs4 A4 G4 D5 B4 D5 G4 . . .
+          accomp: parseSteps(`
+            . . C5 . . . G4 . . . C5 . . . G4 .
+            . . C5 . . . G4 . . . C5 . . . E5 .
+            . . A4 . . . C5 . . . G4 . . . C5 .
+            . . B4 . . . G4 . . . D5 . . . B4 .
+            . . E5 . . . C5 . . . G4 . . . E5 .
+            . . C5 . . . A4 . . . B4 . . . G4 .
+            . . A4 . . . F4 . . . G4 . . . E4 .
+            . . F4 . . . G4 . . . E5 . . . C5 .
           `),
           bass: parseSteps(`
-            G2 . . . B2 . . . D2 . . . G2 . . .
-            C2 . . . E2 . . . D2 . . . D3 . . .
-            G2 . . . B2 . . . C2 . . . C3 . . .
-            D2 . . . D3 . . . G2 . D2 . G2 . . .
-            G2 . . . B2 . . . C2 . . . E2 . . .
-            D2 . . . Fs3 . . . G2 . . . B2 . . .
-            C2 . . . A2 . . . D2 . . . D3 . . .
-            G2 . . . D2 . . . G2 . D2 . G2 . . .
+            C2 . C3 . C2 . C3 . C2 . C3 . C2 . C3 .
+            C2 . C3 . G2 . G3 . C2 . C3 . C2 . B2 .
+            F2 . F3 . F2 . F3 . C2 . C3 . C2 . C3 .
+            G2 . G3 . G2 . G3 . G2 . G3 . G2 . B2 .
+            A2 . A3 . A2 . A3 . E2 . E3 . E2 . E3 .
+            F2 . F3 . F2 . F3 . G2 . G3 . G2 . G3 .
+            F2 . F3 . G2 . G3 . C2 . C3 . A2 . A3 .
+            D2 . D3 . G2 . G3 . C2 . C3 . C2 . . .
           `),
           perc: parseSteps(`
-            K T T T S T T T K T T T S T T T
-            K T T T S T T T K T T K S T T T
-            K T T T S T T T K T T T S T T T
-            K T T T S T T T K T S T K T T .
-            K T T T S T T T K T T T S T T T
-            K T T T S T T T K T T K S T T T
-            K T T T S T T T K T T T S T T T
-            K T T T S T T T K T S T K T T .
+            K . T . S . T . K . T . S . T T
+            K . T . S . T . K . T K S . T .
+            K . T . S . T . K . T . S . T T
+            K . T . S . T . K K T . S . S .
+            K . T . S . T . K . T . S . T T
+            K . T . S . T . K . T K S . T .
+            K . T . S . T . K . T . S . T T
+            K . T . S . T . K . S . K . T .
           `)
         },
         {
-          // Song 3: Heroic Amiga winter adventure anthem (A Minor / C Major, 110 BPM)
+          // Song 3: Atmospheric Nordic Synthwave / Heroic Winter Night (94 BPM, E Minor)
+          // Lush detuned synth-brass lead, pulsing icy 8th-note synth arp, heavy sustained sub-bass, epic half-time drums
           label: '♫ 3',
-          title: '♫ 3: AURORA QUEST',
-          bpm: 110,
-          leadType: 'synth',
+          title: '♫ 3: MIDNIGHT FJORD',
+          bpm: 94,
+          leadType: 'brass',
+          accompType: 'syntharp',
+          bassType: 'sub',
+          percType: 'epic',
           lead: parseSteps(`
-            A4 . C5 . E5 . A5 . G5 . E5 . D5 . . .
-            C5 . E5 . G5 . F5 E5 D5 . B4 . E5 . . .
-            A4 . C5 . E5 . A5 . B5 . A5 . G5 . . .
-            F5 . E5 . D5 . C5 B4 A4 . . . . . . .
-            C5 . G5 . E5 . C5 . D5 . A5 . F5 . . .
-            E5 . B5 . Gs4 . E5 . A5 . E5 . C5 . . .
-            F5 . A5 . G5 . F5 E5 D5 . F5 . E5 . . .
-            A5 . G5 . E5 . C5 B4 A4 . . . A4 . . .
+            E4 . . . . . G4 . B4 . . . . . A4 G4
+            Fs4 . . . . . D4 . E4 . . . . . . .
+            G4 . . . . . B4 . D5 . . . . . C5 B4
+            A4 . . . . . B4 . E4 . . . . . . .
+            E5 . . . . . D5 . B4 . . . . . G4 .
+            C5 . . . . . B4 . A4 . . . . . Fs4 .
+            G4 . . . B4 . . . A4 . . . Fs4 . . .
+            E4 . . . . . . . . . . . . . . .
           `),
-          lute: parseSteps(`
-            A3 E4 C4 E4 A3 E4 C4 E4 G3 D4 B3 D4 G3 D4 B3 D4
-            C4 G4 E4 G4 C4 G4 E4 G4 E3 B3 Gs3 B3 E3 B3 Gs3 B3
-            A3 E4 C4 E4 A3 E4 C4 E4 G3 D4 B3 D4 G3 D4 B3 D4
-            F3 C4 A3 C4 E3 B3 Gs3 B3 A3 E4 C4 E4 A3 E4 C4 .
-            C4 G4 E4 G4 C4 G4 E4 G4 D4 A4 F4 A4 D4 A4 F4 A4
-            E3 B3 Gs3 B3 E3 B3 Gs3 B3 A3 E4 C4 E4 A3 E4 C4 E4
-            F3 C4 A3 C4 G3 D4 B3 D4 D4 A4 F4 A4 E3 B3 Gs3 B3
-            A3 E4 C4 E4 E3 B3 Gs3 B3 A3 E4 C4 E4 A3 . . .
+          accomp: parseSteps(`
+            E4 . B4 . G4 . B4 . E4 . B4 . G4 . B4 .
+            D4 . A4 . Fs4 . A4 . E4 . B4 . G4 . B4 .
+            G4 . D5 . B4 . D5 . G4 . D5 . B4 . D5 .
+            A4 . E5 . C5 . E5 . B4 . Fs5 . D5 . Fs5 .
+            E4 . B4 . G4 . B4 . G4 . D5 . B4 . D5 .
+            C4 . G4 . E4 . G4 . D4 . A4 . Fs4 . A4 .
+            E4 . B4 . G4 . B4 . D4 . A4 . Fs4 . A4 .
+            E4 . B4 . G4 . B4 . E4 . . . . . . .
           `),
           bass: parseSteps(`
-            A2 . . . A2 . E2 . G2 . . . G2 . D2 .
-            C2 . . . C2 . G2 . E2 . . . E2 . B2 .
-            A2 . . . A2 . E2 . G2 . . . G2 . D2 .
-            F2 . . . E2 . . . A2 . E2 . A2 . . .
-            C2 . . . C3 . . . D2 . . . D3 . . .
-            E2 . . . E3 . . . A2 . . . A3 . . .
-            F2 . . . G2 . . . D2 . . . E2 . . .
-            A2 . . . E2 . . . A2 . E2 . A2 . . .
+            E2 . . . . . . . E2 . . . . . . .
+            D2 . . . . . . . E2 . . . . . . .
+            G2 . . . . . . . G2 . . . . . . .
+            A2 . . . . . . . B2 . . . . . . .
+            E2 . . . . . . . G2 . . . . . . .
+            C2 . . . . . . . D2 . . . . . . .
+            E2 . . . . . . . D2 . . . . . . .
+            E2 . . . . . . . E2 . . . . . . .
           `),
           perc: parseSteps(`
-            K . T . S . T K K . T . S . T .
-            K . T . S . T K K . T K S . T .
-            K . T . S . T K K . T . S . T .
-            K . T . S . T . K . S . K . T .
-            K . T . S . T K K . T . S . T .
-            K . T . S . T K K . T K S . T .
-            K . T . S . T K K . T . S . T .
-            K . T . S . T . K . S . K . T .
+            K . . . . . . . S . . . . . T .
+            K . . . . . K . S . . . T . . .
+            K . . . . . . . S . . . . . T .
+            K . . . . . K . S . . . T . S .
+            K . . . . . . . S . . . . . T .
+            K . . . . . K . S . . . T . . .
+            K . . . . . . . S . . . . . T .
+            K . . . K . . . S . . . . . . .
           `)
         }
       ];
@@ -1812,22 +1841,24 @@
         }
 
         playStep(song, idx, t, stepDur) {
-          const leadNote = song.lead[idx];
-          const luteNote = song.lute[idx];
-          const bassNote = song.bass[idx];
-          const percHit  = song.perc[idx];
+          const leadNote   = song.lead[idx];
+          const accompNote = song.accomp[idx];
+          const bassNote   = song.bass[idx];
+          const percHit    = song.perc[idx];
 
           if (leadNote && NOTE_FREQ[leadNote]) {
-            this.playLead(NOTE_FREQ[leadNote], t, stepDur * 1.85, song.leadType);
+            const leadDur = song.leadType === 'brass' ? stepDur * 4.2 : (song.leadType === 'chip' ? stepDur * 1.45 : stepDur * 2.1);
+            this.playLead(NOTE_FREQ[leadNote], t, leadDur, song.leadType);
           }
-          if (luteNote && NOTE_FREQ[luteNote]) {
-            this.playLute(NOTE_FREQ[luteNote], t, stepDur * 1.15);
+          if (accompNote && NOTE_FREQ[accompNote]) {
+            this.playAccomp(NOTE_FREQ[accompNote], t, stepDur * 1.35, song.accompType);
           }
           if (bassNote && NOTE_FREQ[bassNote]) {
-            this.playBass(NOTE_FREQ[bassNote], t, stepDur * 1.7);
+            const bassDur = song.bassType === 'sub' ? stepDur * 6.5 : (song.bassType === 'octave' ? stepDur * 1.25 : stepDur * 2.2);
+            this.playBass(NOTE_FREQ[bassNote], t, bassDur, song.bassType);
           }
           if (percHit) {
-            this.playPerc(percHit, t);
+            this.playPerc(percHit, t, song.percType);
           }
         }
 
@@ -1836,7 +1867,7 @@
           const g = ctx.createGain();
 
           if (type === 'flute') {
-            // Wooden recorder/flute with soft 2nd harmonic and gentle vibrato
+            // Track 1: Warm wooden recorder/flute with soft 2nd harmonic & gentle vibrato
             const o1 = ctx.createOscillator();
             const o2 = ctx.createOscillator();
             const o2g = ctx.createGain();
@@ -1844,17 +1875,17 @@
             o2.type = 'sine';
             o1.frequency.setValueAtTime(freq, t);
             o2.frequency.setValueAtTime(freq * 2, t);
-            o2g.gain.setValueAtTime(0.18, t);
+            o2g.gain.setValueAtTime(0.16, t);
 
             const vib = ctx.createOscillator();
             const vibG = ctx.createGain();
-            vib.frequency.setValueAtTime(5.5, t);
-            vibG.gain.setValueAtTime(freq * 0.008, t);
+            vib.frequency.setValueAtTime(5.2, t);
+            vibG.gain.setValueAtTime(freq * 0.009, t);
             vib.connect(vibG);
             vibG.connect(o1.frequency);
 
             g.gain.setValueAtTime(0.0001, t);
-            g.gain.linearRampToValueAtTime(0.24, t + 0.025);
+            g.gain.linearRampToValueAtTime(0.25, t + 0.03);
             g.gain.exponentialRampToValueAtTime(0.001, t + dur);
 
             o1.connect(g);
@@ -1863,141 +1894,239 @@
             this.connectToMusic(g, -0.25, true);
 
             o1.start(t); o2.start(t); vib.start(t);
-            o1.stop(t + dur + 0.02); o2.stop(t + dur + 0.02); vib.stop(t + dur + 0.02);
-          } else if (type === 'celesta') {
-            // Sparkling winter bell + soft square melody
+            o1.stop(t + dur + 0.03); o2.stop(t + dur + 0.03); vib.stop(t + dur + 0.03);
+          } else if (type === 'chip') {
+            // Track 2: Punchy 16-bit arcade square/pulse lead with crisp attack & festive sparkle
             const o1 = ctx.createOscillator();
             const o2 = ctx.createOscillator();
             const o2g = ctx.createGain();
-            o1.type = 'sine';
+            const flt = ctx.createBiquadFilter();
+            o1.type = 'square';
             o2.type = 'triangle';
-            o1.frequency.setValueAtTime(freq, t);
+            o1.frequency.setValueAtTime(freq * 1.015, t);
+            o1.frequency.exponentialRampToValueAtTime(freq, t + 0.018);
             o2.frequency.setValueAtTime(freq * 2, t);
-            o2g.gain.setValueAtTime(0.25, t);
+            o2g.gain.setValueAtTime(0.18, t);
+
+            flt.type = 'lowpass';
+            flt.frequency.setValueAtTime(4200, t);
+            flt.frequency.exponentialRampToValueAtTime(1600, t + dur);
 
             g.gain.setValueAtTime(0.0001, t);
-            g.gain.linearRampToValueAtTime(0.26, t + 0.01);
-            g.gain.exponentialRampToValueAtTime(0.001, t + dur * 1.15);
+            g.gain.linearRampToValueAtTime(0.17, t + 0.008);
+            g.gain.exponentialRampToValueAtTime(0.001, t + dur);
 
-            o1.connect(g);
+            o1.connect(flt);
             o2.connect(o2g);
-            o2g.connect(g);
-            this.connectToMusic(g, -0.2, true);
+            o2g.connect(flt);
+            flt.connect(g);
+            this.connectToMusic(g, -0.15, false);
 
             o1.start(t); o2.start(t);
-            o1.stop(t + dur * 1.2); o2.stop(t + dur * 1.2);
+            o1.stop(t + dur + 0.02); o2.stop(t + dur + 0.02);
           } else {
-            // Heroic detuned 16-bit Amiga synth lead
+            // Track 3: Lush detuned Nordic synth-brass with slow resonant filter swell
             const o1 = ctx.createOscillator();
             const o2 = ctx.createOscillator();
             const flt = ctx.createBiquadFilter();
             o1.type = 'sawtooth';
-            o2.type = 'square';
-            o1.frequency.setValueAtTime(freq, t);
-            o2.frequency.setValueAtTime(freq * 1.004, t);
+            o2.type = 'sawtooth';
+            o1.frequency.setValueAtTime(freq * 0.995, t);
+            o2.frequency.setValueAtTime(freq * 1.005, t);
+
             flt.type = 'lowpass';
-            flt.frequency.setValueAtTime(2400, t);
-            flt.frequency.exponentialRampToValueAtTime(900, t + dur);
+            flt.Q.value = 3.2;
+            flt.frequency.setValueAtTime(450, t);
+            flt.frequency.linearRampToValueAtTime(2600, t + Math.min(0.22, dur * 0.35));
+            flt.frequency.exponentialRampToValueAtTime(650, t + dur);
 
             g.gain.setValueAtTime(0.0001, t);
-            g.gain.linearRampToValueAtTime(0.14, t + 0.015);
+            g.gain.linearRampToValueAtTime(0.15, t + 0.09);
+            g.gain.setValueAtTime(0.13, t + dur * 0.65);
             g.gain.exponentialRampToValueAtTime(0.001, t + dur);
 
             o1.connect(flt);
             o2.connect(flt);
             flt.connect(g);
-            this.connectToMusic(g, -0.22, true);
+            this.connectToMusic(g, -0.2, true);
 
             o1.start(t); o2.start(t);
-            o1.stop(t + dur + 0.02); o2.stop(t + dur + 0.02);
+            o1.stop(t + dur + 0.04); o2.stop(t + dur + 0.04);
           }
         }
 
-        playLute(freq, t, dur) {
+        playAccomp(freq, t, dur, type) {
           const ctx = this.ctx;
           const osc = ctx.createOscillator();
           const flt = ctx.createBiquadFilter();
           const g = ctx.createGain();
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(freq, t);
-          flt.type = 'lowpass';
-          flt.frequency.setValueAtTime(2100, t);
-          flt.frequency.exponentialRampToValueAtTime(550, t + dur);
 
-          g.gain.setValueAtTime(0.0001, t);
-          g.gain.linearRampToValueAtTime(0.11, t + 0.006);
-          g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-
-          osc.connect(flt);
-          flt.connect(g);
-          this.connectToMusic(g, 0.32, true);
-          osc.start(t);
-          osc.stop(t + dur + 0.02);
+          if (type === 'stabs') {
+            // Track 2: Sparkling off-beat festive bell/chord stabs
+            const o2 = ctx.createOscillator();
+            osc.type = 'sine';
+            o2.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, t);
+            o2.frequency.setValueAtTime(freq * 1.5, t); // 5th interval sparkle
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.linearRampToValueAtTime(0.15, t + 0.006);
+            g.gain.exponentialRampToValueAtTime(0.001, t + dur * 0.85);
+            osc.connect(g);
+            o2.connect(g);
+            this.connectToMusic(g, 0.35, true);
+            osc.start(t); o2.start(t);
+            osc.stop(t + dur); o2.stop(t + dur);
+          } else if (type === 'syntharp') {
+            // Track 3: Resonant crystalline synthwave arpeggio
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(freq, t);
+            flt.type = 'bandpass';
+            flt.Q.value = 3.5;
+            flt.frequency.setValueAtTime(freq * 2.5, t);
+            flt.frequency.exponentialRampToValueAtTime(freq * 1.1, t + dur);
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.linearRampToValueAtTime(0.16, t + 0.01);
+            g.gain.exponentialRampToValueAtTime(0.001, t + dur * 1.25);
+            osc.connect(flt);
+            flt.connect(g);
+            this.connectToMusic(g, 0.38, true);
+            osc.start(t);
+            osc.stop(t + dur * 1.3);
+          } else {
+            // Track 1: Warm plucked medieval lute
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(freq, t);
+            flt.type = 'lowpass';
+            flt.frequency.setValueAtTime(1900, t);
+            flt.frequency.exponentialRampToValueAtTime(480, t + dur);
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.linearRampToValueAtTime(0.11, t + 0.006);
+            g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+            osc.connect(flt);
+            flt.connect(g);
+            this.connectToMusic(g, 0.32, true);
+            osc.start(t);
+            osc.stop(t + dur + 0.02);
+          }
         }
 
-        playBass(freq, t, dur) {
+        playBass(freq, t, dur, type) {
           const ctx = this.ctx;
           const osc = ctx.createOscillator();
           const flt = ctx.createBiquadFilter();
           const g = ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(freq, t);
-          flt.type = 'lowpass';
-          flt.frequency.setValueAtTime(420, t);
 
-          g.gain.setValueAtTime(0.0001, t);
-          g.gain.linearRampToValueAtTime(0.32, t + 0.012);
-          g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          if (type === 'octave') {
+            // Track 2: Punchy pumping euro-arcade synth bass
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(freq, t);
+            flt.type = 'lowpass';
+            flt.Q.value = 4.0;
+            flt.frequency.setValueAtTime(950, t);
+            flt.frequency.exponentialRampToValueAtTime(220, t + dur);
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.linearRampToValueAtTime(0.24, t + 0.006);
+            g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          } else if (type === 'sub') {
+            // Track 3: Deep, rumbling sustained synthwave sub-bass
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(freq, t);
+            flt.type = 'lowpass';
+            flt.frequency.setValueAtTime(290, t);
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.linearRampToValueAtTime(0.32, t + 0.04);
+            g.gain.setValueAtTime(0.26, t + dur * 0.7);
+            g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          } else {
+            // Track 1: Mellow woody acoustic bass
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, t);
+            flt.type = 'lowpass';
+            flt.frequency.setValueAtTime(380, t);
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.linearRampToValueAtTime(0.32, t + 0.015);
+            g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          }
 
           osc.connect(flt);
           flt.connect(g);
           this.connectToMusic(g, 0.0, false);
           osc.start(t);
-          osc.stop(t + dur + 0.02);
+          osc.stop(t + dur + 0.03);
         }
 
-        playPerc(hit, t) {
+        playPerc(hit, t, type) {
           const ctx = this.ctx;
           if (hit === 'K') {
             const osc = ctx.createOscillator();
             const g = ctx.createGain();
             osc.type = 'sine';
-            osc.frequency.setValueAtTime(145, t);
-            osc.frequency.exponentialRampToValueAtTime(48, t + 0.09);
-            g.gain.setValueAtTime(0.26, t);
-            g.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
+            if (type === 'arcade') {
+              // Tight, punchy 4-on-the-floor kick
+              osc.frequency.setValueAtTime(190, t);
+              osc.frequency.exponentialRampToValueAtTime(42, t + 0.11);
+              g.gain.setValueAtTime(0.36, t);
+              g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+            } else if (type === 'epic') {
+              // Deep cinematic tom/kick
+              osc.frequency.setValueAtTime(115, t);
+              osc.frequency.exponentialRampToValueAtTime(36, t + 0.24);
+              g.gain.setValueAtTime(0.38, t);
+              g.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+            } else {
+              // Soft wooden medieval tabor frame drum
+              osc.frequency.setValueAtTime(135, t);
+              osc.frequency.exponentialRampToValueAtTime(62, t + 0.08);
+              g.gain.setValueAtTime(0.22, t);
+              g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+            }
             osc.connect(g);
-            this.connectToMusic(g, 0.0, false);
+            this.connectToMusic(g, 0.0, type === 'epic');
             osc.start(t);
-            osc.stop(t + 0.11);
+            osc.stop(t + (type === 'epic' ? 0.28 : 0.13));
           } else if (hit === 'S' && this.noiseBuf) {
             const src = ctx.createBufferSource();
             src.buffer = this.noiseBuf;
             const flt = ctx.createBiquadFilter();
-            flt.type = 'bandpass';
-            flt.frequency.setValueAtTime(1400, t);
             const g = ctx.createGain();
-            g.gain.setValueAtTime(0.14, t);
-            g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+            if (type === 'arcade') {
+              // Crisp 16-bit arcade clap/snare
+              flt.type = 'bandpass';
+              flt.frequency.setValueAtTime(2200, t);
+              g.gain.setValueAtTime(0.18, t);
+              g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+            } else if (type === 'epic') {
+              // Huge echoing 80s gated snare
+              flt.type = 'lowpass';
+              flt.frequency.setValueAtTime(3200, t);
+              g.gain.setValueAtTime(0.24, t);
+              g.gain.exponentialRampToValueAtTime(0.001, t + 0.19);
+            } else {
+              // Soft wooden rim/tabor tap
+              flt.type = 'bandpass';
+              flt.frequency.setValueAtTime(1100, t);
+              g.gain.setValueAtTime(0.11, t);
+              g.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+            }
             src.connect(flt);
             flt.connect(g);
-            this.connectToMusic(g, 0.12, false);
+            this.connectToMusic(g, 0.12, type === 'epic');
             src.start(t);
-            src.stop(t + 0.1);
+            src.stop(t + 0.2);
           } else if (hit === 'T' && this.noiseBuf) {
             const src = ctx.createBufferSource();
             src.buffer = this.noiseBuf;
             const flt = ctx.createBiquadFilter();
             flt.type = 'highpass';
-            flt.frequency.setValueAtTime(5500, t);
+            flt.frequency.setValueAtTime(type === 'arcade' ? 6800 : 5200, t);
             const g = ctx.createGain();
-            g.gain.setValueAtTime(0.07, t);
-            g.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+            g.gain.setValueAtTime(type === 'arcade' ? 0.09 : 0.06, t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + (type === 'epic' ? 0.11 : 0.05));
             src.connect(flt);
             flt.connect(g);
-            this.connectToMusic(g, -0.15, false);
+            this.connectToMusic(g, -0.18, type === 'epic');
             src.start(t);
-            src.stop(t + 0.055);
+            src.stop(t + 0.12);
           }
         }
 
@@ -2685,8 +2814,9 @@
       /* =========================================================================
          7. GAMEPLAY STATE, WORLD DECOR & LOOP
          ========================================================================= */
-      const RACE_DISTANCE = 330;
-      const FINAL_STRETCH_AT = 230;
+      const LEVEL1_DISTANCE = 330;
+      const RACE_DISTANCE = 660;
+      const FINAL_STRETCH_AT = 560;
 
       let currentScreen = 'menu';
       let selectedChar = CHARACTERS[0];
@@ -2694,6 +2824,8 @@
 
       const game = {
         phase: 'idle', // 'idle' | 'countdown' | 'running' | 'finished'
+        level: 1,
+        sunsetBlend: 0,
         countdownTimer: 0,
         countdownStep: 3,
         elapsed: 0,
@@ -2781,6 +2913,8 @@
         resizeGameCanvas();
 
         game.phase = 'countdown';
+        game.level = 1;
+        game.sunsetBlend = 0;
         game.countdownTimer = 3.0;
         game.countdownStep = 3;
         game.elapsed = 0;
@@ -2802,7 +2936,7 @@
         game.particles = [];
         game.popups = [];
 
-        document.getElementById('hud-char-name').textContent = selectedChar.name.toUpperCase();
+        document.getElementById('hud-char-name').textContent = selectedChar.name.toUpperCase() + ' • L1';
         document.getElementById('hud-dist-val').textContent = '0m / ' + RACE_DISTANCE + 'm';
         document.getElementById('hud-score-val').textContent = '0.000s';
         document.getElementById('hud-progress-fill').style.width = '0%';
@@ -2849,6 +2983,7 @@
 
       function spawnPresent() {
         const inFinal = game.distance >= FINAL_STRETCH_AT;
+        const isLevel2 = game.level === 2 || game.distance >= LEVEL1_DISTANCE - 10;
         const isDouble = Math.random() < (inFinal ? 0.42 : 0.28);
         const palettes = [
           { box: '#e63946', rib: '#ffd43b' },
@@ -2860,18 +2995,20 @@
         const p2 = palettes[(palettes.indexOf(p1) + 1) % palettes.length];
         const groundY = game.h - 42;
 
-        // Double-stacked presents are 94px tall so single jump (~80px) cannot clear them
+        // Double-stacked obstacles are 94px tall so single jump (~80px) cannot clear them
         game.presents.push({
+          type: isLevel2 ? 'snowball' : 'present',
           x: game.w + 36,
           y: groundY,
-          w: isDouble ? 38 : 32,
-          h: isDouble ? 94 : 38,
+          w: isDouble ? (isLevel2 ? 40 : 38) : (isLevel2 ? 34 : 32),
+          h: isDouble ? 94 : (isLevel2 ? 36 : 38),
           isDouble,
+          rollAngle: 0,
           box1: p1.box,
           rib1: p1.rib,
           box2: p2.box,
           rib2: p2.rib,
-          extraSpeed: inFinal ? (85 + Math.random() * 45) : (35 + Math.random() * 25),
+          extraSpeed: inFinal ? (95 + Math.random() * 45) : (isLevel2 ? (55 + Math.random() * 30) : (35 + Math.random() * 25)),
           hit: false
         });
       }
@@ -2891,8 +3028,8 @@
           return;
         }
         game.lastStepBtn = which;
-        const boost = game.stumbleTimer > 0 ? 1.15 : 3.15;
-        game.speed = Math.min(16.2, game.speed + boost);
+        const boost = game.stumbleTimer > 0 ? 1.6 : 4.4;
+        game.speed = Math.min(22.5, game.speed + boost);
         spawnSnowPuff(Math.round(game.w * 0.22), game.h - 42, 3);
       }
 
@@ -2986,6 +3123,16 @@
         }
 
         // Final 100m surge (tempo speeds up by 1.25x)
+        if (game.level === 1 && game.distance >= LEVEL1_DISTANCE) {
+          game.level = 2;
+          document.getElementById('hud-char-name').textContent = selectedChar.name.toUpperCase() + ' • L2';
+          audio.playCountdown(true);
+          spawnPopup('★ LEVEL 2: SUNSET! ★', '#ffd43b', -28);
+        }
+        if (game.level === 2 && game.sunsetBlend < 1) {
+          game.sunsetBlend = Math.min(1, game.sunsetBlend + dt * 0.85);
+        }
+
         if (!game.finalStretchTriggered && game.distance >= FINAL_STRETCH_AT) {
           game.finalStretchTriggered = true;
           game.finalBannerTimer = 2.6;
@@ -2999,14 +3146,14 @@
           }
         }
 
-        // Spawn presents
+        // Spawn presents (Level 1) or snowballs (Level 2)
         if (game.distance >= game.nextPresentDist && game.distance < RACE_DISTANCE - 18) {
           spawnPresent();
           const inFinal = game.distance >= FINAL_STRETCH_AT;
-          game.nextPresentDist = game.distance + (inFinal ? (22 + Math.random() * 14) : (28 + Math.random() * 18));
+          game.nextPresentDist = game.distance + (inFinal ? (28 + Math.random() * 16) : (34 + Math.random() * 20));
         }
 
-        // Move presents & check collisions
+        // Move obstacles & check collisions
         const runnerX = Math.round(game.w * 0.22);
         const groundY = game.h - 42;
         const rLeft = runnerX - 11;
@@ -3017,6 +3164,9 @@
           const p = game.presents[i];
           const pxPerSec = game.speed * 18 + p.extraSpeed;
           p.x -= pxPerSec * dt;
+          if (p.type === 'snowball') {
+            p.rollAngle -= (pxPerSec / 18) * dt;
+          }
 
           if (!p.hit) {
             const pLeft = p.x + 2;
@@ -3064,26 +3214,29 @@
         }
 
         // Update HUD
-        const pct = Math.min(100, (game.distance / RACE_DISTANCE) * 100);
-        document.getElementById('hud-dist-val').textContent = Math.min(RACE_DISTANCE, Math.floor(game.distance)) + 'm / ' + RACE_DISTANCE + 'm';
+        const pct = Math.min(1, Math.max(0, game.distance / RACE_DISTANCE));
+        document.getElementById('hud-dist-val').textContent =
+          Math.min(RACE_DISTANCE, Math.floor(game.distance)) + 'm / ' + RACE_DISTANCE + 'm';
         document.getElementById('hud-score-val').textContent = game.elapsed.toFixed(3) + 's';
-        document.getElementById('hud-progress-fill').style.width = pct.toFixed(1) + '%';
-        document.getElementById('hud-runner-icon').style.left = pct.toFixed(1) + '%';
+        document.getElementById('hud-progress-fill').style.width = (pct * 100).toFixed(1) + '%';
+        document.getElementById('hud-runner-icon').style.left = (pct * 100).toFixed(1) + '%';
 
-        // Finish line check
+        // Finish check at 660m
         if (game.distance >= RACE_DISTANCE) {
           game.phase = 'finished';
+          game.distance = RACE_DISTANCE;
+          setControlsLocked(true);
           audio.setTempoMult(1.0);
           document.getElementById('final-stretch-banner').classList.remove('show');
-          const saved = saveScore(selectedChar.name, game.elapsed);
+          const res = saveScore(selectedChar.name, game.elapsed);
           lastResult = {
             charObj: selectedChar,
             time: game.elapsed,
-            rank: saved.rank,
-            isNewHighScore: saved.isNewHighScore
+            rank: res.rank,
+            isNewHighScore: res.isNewHighScore
           };
-          audio.playFanfare(saved.isNewHighScore);
-          showResultScreen(saved.scores);
+          audio.playFanfare(res.isNewHighScore);
+          showResultScreen(res.scores);
         }
       }
 
@@ -3096,7 +3249,7 @@
         const groundY = H - 42;
         ctx.imageSmoothingEnabled = false;
 
-        // 1. Starry Night Sky
+        // 1. Starry Night Sky (Level 1) transitioning smoothly to Sunset Sky (Level 2)
         const skyGrad = ctx.createLinearGradient(0, 0, 0, groundY);
         skyGrad.addColorStop(0, '#070d24');
         skyGrad.addColorStop(0.6, '#132252');
@@ -3104,28 +3257,60 @@
         ctx.fillStyle = skyGrad;
         ctx.fillRect(0, 0, W, groundY);
 
-        // Stars
-        for (let i = 0; i < game.stars.length; i++) {
-          const st = game.stars[i];
-          const alpha = 0.45 + 0.55 * Math.sin(t * 2.5 + st.twinkle);
-          ctx.fillStyle = 'rgba(255, 255, 255,' + alpha.toFixed(2) + ')';
-          ctx.fillRect(Math.floor((st.x / 440) * W), Math.floor(st.y), st.sz, st.sz);
+        if (game.sunsetBlend > 0) {
+          ctx.save();
+          ctx.globalAlpha = game.sunsetBlend;
+          const sunGrad = ctx.createLinearGradient(0, 0, 0, groundY);
+          sunGrad.addColorStop(0, '#2a1242');
+          sunGrad.addColorStop(0.42, '#a8324a');
+          sunGrad.addColorStop(0.76, '#f97316');
+          sunGrad.addColorStop(1, '#fde047');
+          ctx.fillStyle = sunGrad;
+          ctx.fillRect(0, 0, W, groundY);
+
+          // Glowing retro pixel sunset sun on the horizon
+          const sunX = Math.floor(W * 0.72);
+          const sunY = groundY - 46;
+          ctx.fillStyle = 'rgba(254, 240, 138, 0.28)';
+          ctx.fillRect(sunX - 36, sunY - 36, 72, 72);
+          ctx.fillStyle = '#fef08a';
+          ctx.fillRect(sunX - 24, sunY - 24, 48, 20);
+          ctx.fillStyle = '#fbbf24';
+          ctx.fillRect(sunX - 24, sunY - 4, 48, 14);
+          ctx.fillStyle = '#f97316';
+          ctx.fillRect(sunX - 24, sunY + 10, 48, 14);
+          ctx.restore();
         }
 
-        // Pixel Moon
-        ctx.fillStyle = '#fef08a';
-        ctx.fillRect(W - 62, 24, 24, 24);
-        ctx.fillStyle = '#fde047';
-        ctx.fillRect(W - 58, 28, 16, 16);
-        ctx.fillStyle = '#0f1b42';
-        ctx.fillRect(W - 46, 26, 10, 14);
+        // Stars & Moon (fade out as Level 2 sunset arrives)
+        if (game.sunsetBlend < 0.98) {
+          ctx.save();
+          ctx.globalAlpha = 1 - game.sunsetBlend;
+          for (let i = 0; i < game.stars.length; i++) {
+            const st = game.stars[i];
+            const alpha = 0.45 + 0.55 * Math.sin(t * 2.5 + st.twinkle);
+            ctx.fillStyle = 'rgba(255, 255, 255,' + alpha.toFixed(2) + ')';
+            ctx.fillRect(Math.floor((st.x / 440) * W), Math.floor(st.y), st.sz, st.sz);
+          }
+
+          // Pixel Moon
+          ctx.fillStyle = '#fef08a';
+          ctx.fillRect(W - 62, 24, 24, 24);
+          ctx.fillStyle = '#fde047';
+          ctx.fillRect(W - 58, 28, 16, 16);
+          ctx.fillStyle = '#0f1b42';
+          ctx.fillRect(W - 46, 26, 10, 14);
+          ctx.restore();
+        }
 
         // 2. Distant Snow-Capped Mountains (slow parallax)
         const mShift = (game.distance * 2.4) % 240;
+        const mtnBodyCol = game.sunsetBlend > 0.5 ? '#3b1d4a' : '#1b2d5e';
+        const mtnSnowCol = game.sunsetBlend > 0.5 ? '#fed7aa' : '#dbeafe';
         for (let i = -1; i < Math.ceil(W / 120) + 2; i++) {
           const mx = Math.floor(i * 120 - (mShift % 120));
           const mh = 68 + ((i + 10) % 3) * 18;
-          ctx.fillStyle = '#1b2d5e';
+          ctx.fillStyle = mtnBodyCol;
           ctx.beginPath();
           ctx.moveTo(mx - 20, groundY);
           ctx.lineTo(mx + 60, groundY - mh);
@@ -3134,7 +3319,7 @@
           ctx.fill();
 
           // Snow cap
-          ctx.fillStyle = '#dbeafe';
+          ctx.fillStyle = mtnSnowCol;
           ctx.beginPath();
           ctx.moveTo(mx + 38, groundY - mh + 20);
           ctx.lineTo(mx + 60, groundY - mh);
@@ -3258,6 +3443,10 @@
         ctx.fillRect(0, groundY, W, 6);
         ctx.fillStyle = '#94a3b8';
         ctx.fillRect(0, groundY + 6, W, 3);
+        if (game.sunsetBlend > 0) {
+          ctx.fillStyle = 'rgba(251, 146, 60,' + (0.18 * game.sunsetBlend).toFixed(2) + ')';
+          ctx.fillRect(0, groundY, W, H - groundY);
+        }
 
         // Moving snow-track dashes
         const dashOffset = Math.floor((game.distance * 18) % 48);
@@ -3266,18 +3455,36 @@
           ctx.fillRect(x, groundY + 18, 20, 4);
         }
 
-        // Candy-cane FINISH! Arch when approaching 330m
+        // Level 2 Arch at 330m (where the finish line used to be)
+        const distToL2 = LEVEL1_DISTANCE - game.distance;
+        if (distToL2 < 24 && distToL2 > -10) {
+          const runnerX = Math.round(W * 0.22);
+          const archX = Math.round(runnerX + distToL2 * 18);
+          for (let py = groundY - 96; py < groundY; py += 12) {
+            ctx.fillStyle = ((py / 12) % 2 === 0) ? '#f97316' : '#fef08a';
+            ctx.fillRect(archX, py, 8, 12);
+          }
+          ctx.fillStyle = '#2a1242';
+          ctx.fillRect(archX - 30, groundY - 114, 72, 22);
+          ctx.strokeStyle = '#ffd43b';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(archX - 30, groundY - 114, 72, 22);
+          ctx.fillStyle = '#ffd43b';
+          ctx.font = 'bold 11px Courier New, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('LEVEL 2!', archX + 6, groundY - 99);
+        }
+
+        // Candy-cane FINISH! Arch when approaching 660m
         const distLeft = RACE_DISTANCE - game.distance;
         if (distLeft < 24) {
           const runnerX = Math.round(W * 0.22);
           const archX = Math.round(runnerX + distLeft * 18);
-          // Poles
           for (let py = groundY - 96; py < groundY; py += 12) {
             ctx.fillStyle = ((py / 12) % 2 === 0) ? '#e63946' : '#ffffff';
             ctx.fillRect(archX, py, 8, 12);
           }
-          // Banner
-          ctx.fillStyle = '#070a18';
+          ctx.fillStyle = '#070d24';
           ctx.fillRect(archX - 28, groundY - 114, 68, 22);
           ctx.strokeStyle = '#ffd43b';
           ctx.lineWidth = 2;
@@ -3288,12 +3495,43 @@
           ctx.fillText('FINISH!', archX + 6, groundY - 99);
         }
 
-        // 6. Presents (Single & Tall Double Stacks)
+        // 6. Obstacles: Presents (Level 1) & Rolling Snowballs (Level 2)
+        const drawSnowball = (cx, cy, rad, angle) => {
+          const r = Math.round(rad);
+          // Pixel-art round snowball
+          ctx.fillStyle = '#bae6fd';
+          ctx.fillRect(cx - r, cy - r + 4, r * 2, r * 2 - 8);
+          ctx.fillRect(cx - r + 4, cy - r, r * 2 - 8, r * 2);
+          // Bright white core
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(cx - r + 3, cy - r + 2, r * 2 - 6, r * 2 - 7);
+          // Bottom icy shadow crescent
+          ctx.fillStyle = '#7dd3fc';
+          ctx.fillRect(cx - r + 4, cy + r - 6, r * 2 - 8, 4);
+          // Rotating snow speckles to show rolling motion
+          ctx.fillStyle = '#64748b';
+          for (let k = 0; k < 3; k++) {
+            const a = angle + k * 2.09;
+            const sx = Math.round(cx + Math.cos(a) * (r * 0.48));
+            const sy = Math.round(cy + Math.sin(a) * (r * 0.48));
+            ctx.fillRect(sx - 2, sy - 2, 4, 4);
+          }
+        };
+
         for (let i = 0; i < game.presents.length; i++) {
           const p = game.presents[i];
           const px = Math.round(p.x);
           const py = Math.round(p.y);
-          if (p.isDouble) {
+          if (p.type === 'snowball') {
+            const cx = Math.round(px + p.w / 2);
+            if (p.isDouble) {
+              // Tall double-stacked snowballs (requires double jump)
+              drawSnowball(cx, py - 24, 24, p.rollAngle);
+              drawSnowball(cx, py - 70, 22, -p.rollAngle * 1.15);
+            } else {
+              drawSnowball(cx, py - 18, 18, p.rollAngle);
+            }
+          } else if (p.isDouble) {
             const halfH = Math.floor(p.h / 2);
             // Bottom box
             ctx.fillStyle = p.box1;
@@ -3665,25 +3903,25 @@
         rafId = requestAnimationFrame(mainLoop);
       }
 
-      /* =========================================================================
-         9. EVENTS, AUDIO UNLOCK & MOBILE ZOOM LOCKDOWN
-         ========================================================================= */
-      let toastTimer = null;
-      function showMusicToast(text, isMuted) {
-        const el = document.getElementById('music-toast');
-        if (!el) return;
-        el.textContent = text;
-        el.classList.toggle('muted-toast', !!isMuted);
-        el.classList.add('show');
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          el.classList.remove('show');
-        }, 1800);
+      function requestMobileFullscreen() {
+        const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+          (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+        if (!isMobile) return;
+        if (document.fullscreenElement || document.webkitFullscreenElement) return;
+        const docEl = document.documentElement;
+        const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen || docEl.msRequestFullscreen;
+        if (typeof req === 'function') {
+          try {
+            const res = req.call(docEl, { navigationUI: 'hide' });
+            if (res && typeof res.catch === 'function') res.catch(() => {});
+          } catch (_) {}
+        }
       }
 
       function autoStartMenuMusic() {
         audio.startMusic();
         const unlock = () => {
+          requestMobileFullscreen();
           audio.ensureContext();
           if (audio.soundMode !== 3) audio.startMusic();
           window.removeEventListener('pointerdown', unlock, true);
@@ -3693,6 +3931,19 @@
         window.addEventListener('pointerdown', unlock, true);
         window.addEventListener('touchstart', unlock, true);
         window.addEventListener('keydown', unlock, true);
+      }
+
+      let musicToastTimer = null;
+      function showMusicToast(text, isMuted) {
+        const toast = document.getElementById('music-toast');
+        if (!toast) return;
+        toast.textContent = text;
+        toast.classList.toggle('muted-toast', !!isMuted);
+        toast.classList.add('show');
+        if (musicToastTimer) clearTimeout(musicToastTimer);
+        musicToastTimer = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 1800);
       }
 
       function bindEvents() {
@@ -3707,6 +3958,7 @@
 
         // Navigation buttons
         document.getElementById('btn-menu-start').addEventListener('click', () => {
+          requestMobileFullscreen();
           audio.playClick();
           showScreen('select');
         });
@@ -3777,10 +4029,8 @@
           if (e.repeat) return;
           if (currentScreen !== 'game') return;
           if (e.code === 'KeyA' || e.code === 'ArrowLeft') {
-            e.preventDefault();
             handleStepInput('A');
           } else if (e.code === 'KeyB' || e.code === 'KeyD' || e.code === 'ArrowRight') {
-            e.preventDefault();
             handleStepInput('B');
           } else if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
             e.preventDefault();
@@ -3824,13 +4074,16 @@
           if (e.ctrlKey) e.preventDefault();
         }, { passive: false });
 
-        window.addEventListener('resize', () => {
+        const handleViewportResize = () => {
           resizeSnow();
           if (currentScreen === 'game') resizeGameCanvas();
           if (document.getElementById('screenshot-overlay').classList.contains('open')) {
             resizeSsSnow();
           }
-        });
+        };
+        window.addEventListener('resize', handleViewportResize);
+        document.addEventListener('fullscreenchange', handleViewportResize);
+        document.addEventListener('webkitfullscreenchange', handleViewportResize);
       }
 
       function boot() {
