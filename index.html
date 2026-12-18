@@ -1491,158 +1491,167 @@
       ];
 
       const STORAGE_KEY = 'tobys_santa_run_scores_v1';
-      const LOGO_SRC = 'Gemini_Generated_Image_153e1dbe1d2bbba5_2.png';
+      const LOGO_CANDIDATES = [
+        'Gemini_Generated_Image_153e1dbe1d2bbba5_2.png',
+        'Gemini_Generated_Image_153e1dbe1d2bbba5.png',
+        'logo.png'
+      ];
 
       /* =========================================================================
-         3. 16-BIT AMIGA MOD MUSIC ENGINE (3 x 128-STEP COMPOSITIONS + SFX)
+         3. 3-SONG 128-STEP AMIGA MOD MUSIC ENGINE + SFX
          ========================================================================= */
       const NOTE_FREQ = {
-        C2: 65.41, D2: 73.42, E2: 82.41, F2: 87.31, G2: 98.00, A2: 110.00, Bb2: 116.54, B2: 123.47,
+        C2: 65.41,  D2: 73.42,  E2: 82.41,  F2: 87.31,  G2: 98.00,  A2: 110.00, B2: 123.47,
         C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, Fs3: 185.00, G3: 196.00, Gs3: 207.65, A3: 220.00, Bb3: 233.08, B3: 246.94,
         C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, Fs4: 369.99, G4: 392.00, Gs4: 415.30, A4: 440.00, Bb4: 466.16, B4: 493.88,
-        C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, Fs5: 739.99, G5: 783.99, A5: 880.00, Bb5: 932.33, B5: 987.77,
-        C6: 1046.50, D6: 1174.66
+        C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, Fs5: 739.99, G5: 783.99, A5: 880.00, B5: 987.77,
+        C6: 1046.50
       };
 
-      // Helper to build 128-step (8-bar, 16th-note) patterns cleanly
-      function expandBars(bars) {
-        const out = [];
-        for (let i = 0; i < bars.length; i++) {
-          for (let j = 0; j < bars[i].length; j++) out.push(bars[i][j]);
-        }
-        return out;
-      }
-
-      // ---- SONG 1: SETTLERS VILLAGE (114 BPM, D Dorian / F Major, pastoral medieval Amiga vibe) ----
-      const S1_LEAD = expandBars([
-        ['D5',0,'F5',0, 'A5',0,'G5','F5', 'E5',0,'D5',0, 'C5',0,'E5',0],
-        ['F5',0,'G5',0, 'A5',0,'C6',0,    'A5',0,'G5','F5', 'E5',0,0,0],
-        ['D5',0,'F5',0, 'A5',0,'G5','F5', 'G5',0,'A5',0, 'C6',0,'A5',0],
-        ['G5',0,'F5','E5', 'D5',0,'C5',0, 'D5',0,0,0,     0,0,'A4','C5'],
-        ['F5',0,'A5',0, 'C6',0,'Bb5','A5','G5',0,'F5',0, 'E5',0,'C5',0],
-        ['D5',0,'E5','F5','G5',0,'A5',0,  'G5',0,'F5','E5','A5',0,0,0],
-        ['C6',0,'Bb5',0,'A5',0,'G5','F5', 'G5',0,'A5',0, 'F5',0,'E5',0],
-        ['D5',0,'E5','F5','E5',0,'C5',0,  'D5',0,0,0,     0,0,0,0]
-      ]);
-      const S1_LUTE = expandBars([
-        ['D4','A4','F4','A4', 'D4','A4','F4','A4', 'C4','G4','E4','G4', 'C4','G4','E4','G4'],
-        ['F4','C5','A4','C5', 'F4','C5','A4','C5', 'C4','G4','E4','G4', 'A3','E4','C4','E4'],
-        ['D4','A4','F4','A4', 'D4','A4','F4','A4', 'G4','D5','Bb4','D5','F4','C5','A4','C5'],
-        ['G4','D5','Bb4','D5','C4','G4','E4','G4', 'D4','A4','F4','A4', 'D4','F4','A4','D5'],
-        ['F4','C5','A4','C5', 'F4','C5','A4','C5', 'C4','G4','E4','G4', 'C4','G4','E4','G4'],
-        ['Bb3','F4','D4','F4','G3','D4','Bb3','D4','A3','E4','C4','E4', 'A3','E4','A4','E4'],
-        ['F4','C5','A4','C5', 'G4','D5','Bb4','D5','C4','G4','E4','G4', 'D4','A4','F4','A4'],
-        ['Bb3','F4','D4','F4','C4','G4','E4','G4', 'D4','A4','F4','A4', 'D4',0,'A3',0]
-      ]);
-      const S1_BASS = expandBars([
-        ['D2',0,0,'D2', 'A2',0,'D2',0, 'C2',0,0,'C2', 'G2',0,'C2',0],
-        ['F2',0,0,'F2', 'C3',0,'F2',0, 'C2',0,'G2',0, 'A2',0,'E2',0],
-        ['D2',0,0,'D2', 'A2',0,'F2',0, 'G2',0,0,'G2', 'F2',0,'C2',0],
-        ['G2',0,'Bb2',0,'C2',0,'G2',0, 'D2',0,'A2',0, 'D2',0,'A2',0],
-        ['F2',0,0,'F2', 'C3',0,'F2',0, 'C2',0,0,'C2', 'G2',0,'C2',0],
-        ['Bb2',0,0,'Bb2','G2',0,'D2',0,'A2',0,0,'A2', 'E2',0,'A2',0],
-        ['F2',0,'C3',0, 'G2',0,'D2',0, 'C2',0,'G2',0, 'D2',0,'A2',0],
-        ['Bb2',0,'F2',0,'C2',0,'G2',0, 'D2',0,'A2',0, 'D2',0,0,0]
-      ]);
-      const S1_PERC = expandBars([
-        ['K',0,'T',0, 'S',0,'T','T', 'K',0,'T',0, 'S',0,'T',0],
-        ['K',0,'T',0, 'S',0,'T',0,   'K','K','T',0,'S',0,'T','T'],
-        ['K',0,'T',0, 'S',0,'T','T', 'K',0,'T',0, 'S',0,'T',0],
-        ['K',0,'T',0, 'S',0,'K',0,   'K',0,'T',0, 'S','T','S',0],
-        ['K',0,'T',0, 'S',0,'T','T', 'K',0,'T',0, 'S',0,'T',0],
-        ['K',0,'T',0, 'S',0,'T',0,   'K',0,'K',0, 'S',0,'T','T'],
-        ['K',0,'T',0, 'S',0,'T','T', 'K',0,'T',0, 'S',0,'T',0],
-        ['K',0,'T',0, 'S',0,'K',0,   'K',0,'T',0, 'S',0,'T',0]
-      ]);
-
-      // ---- SONG 2: NORDIC SLEIGH (118 BPM, G Major, bright winter 16-bit arcade jig) ----
-      const S2_LEAD = expandBars([
-        ['G5',0,'B5',0, 'D6',0,'B5','A5', 'G5',0,'E5',0, 'D5',0,'G5',0],
-        ['A5',0,'B5',0, 'C6',0,'B5','A5', 'B5',0,'G5',0, 'D5',0,0,0],
-        ['G5',0,'B5',0, 'D6',0,'B5','G5', 'A5',0,'C6',0, 'B5',0,'A5',0],
-        ['G5',0,'Fs5','E5','D5',0,'Fs5',0,'G5',0,0,0,     0,0,'D5',0],
-        ['E5',0,'G5',0, 'C6',0,'B5','A5', 'D5',0,'Fs5',0,'A5',0,'G5','Fs5'],
-        ['G5',0,'B5',0, 'D6',0,'C6','B5', 'A5',0,'Fs5',0,'D5',0,0,0],
-        ['E5',0,'G5','B5','C6',0,'A5',0,  'D5',0,'Fs5','A5','B5',0,'G5',0],
-        ['A5',0,'B5','C6','B5',0,'A5',0,  'G5',0,0,0,     0,0,0,0]
-      ]);
-      const S2_LUTE = expandBars([
-        ['G4','D5','B4','D5', 'G4','D5','B4','D5', 'E4','B4','G4','B4', 'G4','D5','B4','D5'],
-        ['D4','A4','Fs4','A4','C4','G4','E4','G4', 'G4','D5','B4','D5', 'D4','A4','Fs4','A4'],
-        ['G4','D5','B4','D5', 'G4','D5','B4','D5', 'C4','G4','E4','G4', 'D4','A4','Fs4','A4'],
-        ['E4','B4','G4','B4', 'D4','A4','Fs4','A4','G4','D5','B4','D5', 'G4','B4','D5','B4'],
-        ['C4','G4','E4','G4', 'C4','G4','E4','G4', 'D4','A4','Fs4','A4','D4','A4','Fs4','A4'],
-        ['G4','D5','B4','D5', 'E4','B4','G4','B4', 'D4','A4','Fs4','A4','D4','Fs4','A4','Fs4'],
-        ['C4','G4','E4','G4', 'A3','E4','C4','E4', 'D4','A4','Fs4','A4','G4','D5','B4','D5'],
-        ['C4','G4','E4','G4', 'D4','A4','Fs4','A4','G4','D5','B4','D5', 'G4',0,'D4',0]
-      ]);
-      const S2_BASS = expandBars([
-        ['G2',0,'D2',0, 'G2',0,'B2',0, 'E2',0,'B2',0, 'G2',0,'D2',0],
-        ['D2',0,'A2',0, 'C2',0,'G2',0, 'G2',0,'D2',0, 'D2',0,'A2',0],
-        ['G2',0,'D2',0, 'G2',0,'B2',0, 'C2',0,'G2',0, 'D2',0,'A2',0],
-        ['E2',0,'B2',0, 'D2',0,'A2',0, 'G2',0,'D2',0, 'G2',0,'D2',0],
-        ['C2',0,'G2',0, 'C2',0,'G2',0, 'D2',0,'A2',0, 'D2',0,'A2',0],
-        ['G2',0,'D2',0, 'E2',0,'B2',0, 'D2',0,'A2',0, 'D2',0,'A2',0],
-        ['C2',0,'G2',0, 'A2',0,'E2',0, 'D2',0,'A2',0, 'G2',0,'D2',0],
-        ['C2',0,'G2',0, 'D2',0,'A2',0, 'G2',0,'D2',0, 'G2',0,0,0]
-      ]);
-      const S2_PERC = expandBars([
-        ['K','T','T','T', 'S','T','T','T', 'K','T','T','T', 'S','T','T','T'],
-        ['K','T','T','T', 'S','T','T','T', 'K','T','K','T', 'S','T','T','T'],
-        ['K','T','T','T', 'S','T','T','T', 'K','T','T','T', 'S','T','T','T'],
-        ['K','T','T','T', 'S','T','K','T', 'K','T','T','T', 'S','T','S','T'],
-        ['K','T','T','T', 'S','T','T','T', 'K','T','T','T', 'S','T','T','T'],
-        ['K','T','T','T', 'S','T','T','T', 'K','T','K','T', 'S','T','T','T'],
-        ['K','T','T','T', 'S','T','T','T', 'K','T','T','T', 'S','T','T','T'],
-        ['K','T','T','T', 'S','T','K','T', 'K','T','T','T', 'S',0,'T',0]
-      ]);
-
-      // ---- SONG 3: AURORA QUEST (110 BPM, A Minor / C Major, heroic Amiga winter anthem) ----
-      const S3_LEAD = expandBars([
-        ['A5',0,'E5',0, 'C5',0,'E5','A5', 'G5',0,'E5',0, 'D5',0,'E5',0],
-        ['F5',0,'A5',0, 'G5',0,'F5','E5', 'D5',0,'E5',0, 'E5',0,0,0],
-        ['A5',0,'B5',0, 'C6',0,'B5','A5', 'G5',0,'A5',0, 'E5',0,'C5',0],
-        ['D5',0,'F5',0, 'E5',0,'D5','C5', 'A4',0,0,0,     0,0,'E5',0],
-        ['C6',0,'G5',0, 'E5',0,'G5','C6', 'B5',0,'G5',0, 'E5',0,'G5',0],
-        ['A5',0,'F5',0, 'C5',0,'F5','A5', 'G5',0,'E5',0, 'D5',0,'E5',0],
-        ['F5',0,'G5',0, 'A5',0,'C6',0,    'B5',0,'A5','G5','E5',0,'Gs4',0],
-        ['A5',0,'G5','F5','E5',0,'D5','C5','A4',0,0,0,     0,0,0,0]
-      ]);
-      const S3_LUTE = expandBars([
-        ['A4','E5','C5','E5', 'A4','E5','C5','E5', 'G4','D5','B4','D5', 'G4','D5','B4','D5'],
-        ['F4','C5','A4','C5', 'F4','C5','A4','C5', 'E4','B4','Gs4','B4','E4','B4','Gs4','B4'],
-        ['A4','E5','C5','E5', 'A4','E5','C5','E5', 'C4','G4','E4','G4', 'C4','G4','E4','G4'],
-        ['D4','A4','F4','A4', 'E4','B4','Gs4','B4','A4','E5','C5','E5', 'A4','C5','E5','C5'],
-        ['C5','G5','E5','G5', 'C5','G5','E5','G5', 'G4','D5','B4','D5', 'G4','D5','B4','D5'],
-        ['F4','C5','A4','C5', 'F4','C5','A4','C5', 'C4','G4','E4','G4', 'G4','D5','B4','D5'],
-        ['F4','C5','A4','C5', 'D4','A4','F4','A4', 'E4','B4','Gs4','B4','E4','B4','Gs4','B4'],
-        ['F4','C5','A4','C5', 'E4','B4','Gs4','B4','A4','E5','C5','E5', 'A4',0,'E4',0]
-      ]);
-      const S3_BASS = expandBars([
-        ['A2',0,0,'A2', 'E2',0,'A2',0, 'G2',0,0,'G2', 'D2',0,'G2',0],
-        ['F2',0,0,'F2', 'C2',0,'F2',0, 'E2',0,'B2',0, 'E2',0,'E2',0],
-        ['A2',0,0,'A2', 'E2',0,'A2',0, 'C2',0,0,'C2', 'G2',0,'C2',0],
-        ['D2',0,'A2',0, 'E2',0,'B2',0, 'A2',0,'E2',0, 'A2',0,'E2',0],
-        ['C2',0,0,'C2', 'G2',0,'C2',0, 'G2',0,0,'G2', 'D2',0,'G2',0],
-        ['F2',0,0,'F2', 'C2',0,'F2',0, 'C2',0,'G2',0, 'G2',0,'D2',0],
-        ['F2',0,'C2',0, 'D2',0,'A2',0, 'E2',0,'B2',0, 'E2',0,'B2',0],
-        ['F2',0,'C2',0, 'E2',0,'B2',0, 'A2',0,'E2',0, 'A2',0,0,0]
-      ]);
-      const S3_PERC = expandBars([
-        ['K',0,'T',0, 'S',0,'K','T', 'K',0,'T',0, 'S',0,'T',0],
-        ['K',0,'T',0, 'S',0,'T',0,   'K','K','T',0,'S',0,'S',0],
-        ['K',0,'T',0, 'S',0,'K','T', 'K',0,'T',0, 'S',0,'T',0],
-        ['K',0,'T',0, 'S',0,'K',0,   'K',0,'T',0, 'S','T','S',0],
-        ['K',0,'T',0, 'S',0,'K','T', 'K',0,'T',0, 'S',0,'T',0],
-        ['K',0,'T',0, 'S',0,'T',0,   'K',0,'K',0, 'S',0,'T','T'],
-        ['K',0,'T',0, 'S',0,'K','T', 'K',0,'T',0, 'S',0,'S',0],
-        ['K',0,'T',0, 'S',0,'K',0,   'K',0,'T',0, 'S',0,0,0]
-      ]);
+      const parseSteps = (str) => str.trim().split(/\s+/).map((v) => (v === '.' ? null : v));
 
       const SONGS = [
-        { id: 0, label: '♫ 1', title: '♫ 1: SETTLERS VILLAGE', bpm: 114, leadType: 'flute',   lead: S1_LEAD, lute: S1_LUTE, bass: S1_BASS, perc: S1_PERC },
-        { id: 1, label: '♫ 2', title: '♫ 2: NORDIC SLEIGH',    bpm: 118, leadType: 'celesta', lead: S2_LEAD, lute: S2_LUTE, bass: S2_BASS, perc: S2_PERC },
-        { id: 2, label: '♫ 3', title: '♫ 3: AURORA QUEST',     bpm: 110, leadType: 'synth',   lead: S3_LEAD, lute: S3_LUTE, bass: S3_BASS, perc: S3_PERC }
+        {
+          // Song 1: Pastoral Amiga "The Settlers"-inspired medieval village flute & lute (D Dorian / F Major, 114 BPM)
+          label: '♫ 1',
+          title: '♫ 1: SETTLERS VILLAGE',
+          bpm: 114,
+          leadType: 'flute',
+          lead: parseSteps(`
+            D5 . F5 . A5 . G5 F5 E5 . C5 . D5 . . .
+            D5 . F5 . G5 . A5 G5 F5 . E5 . D5 . . .
+            F5 . A5 . C6 . Bb4 A4 G5 . E5 . C5 . . .
+            D5 . E5 . F5 . G5 F5 E5 . C5 . D5 . . .
+            A5 . G5 . F5 . E5 D5 E5 . G5 . A5 . . .
+            G5 . F5 . E5 . D5 C5 D5 . F5 . A5 . . .
+            F5 . A5 . G5 . F5 E5 C5 . E5 . G5 . . .
+            F5 . E5 . D5 . C5 E5 D5 . . . D5 . . .
+          `),
+          lute: parseSteps(`
+            D4 A4 F4 A4 D4 A4 F4 A4 C4 G4 E4 G4 D4 A4 F4 A4
+            D4 A4 F4 A4 G4 D5 B4 D5 F4 C5 A4 C5 D4 A4 F4 A4
+            F4 C5 A4 C5 F4 C5 A4 C5 C4 G4 E4 G4 C4 G4 E4 G4
+            D4 A4 F4 A4 G4 D5 B4 D5 C4 G4 E4 G4 D4 A4 F4 A4
+            D4 A4 F4 A4 D4 A4 F4 A4 C4 G4 E4 G4 A3 E4 C4 E4
+            G3 D4 B3 D4 C4 G4 E4 G4 D4 A4 F4 A4 D4 A4 F4 A4
+            F4 C5 A4 C5 G4 D5 B4 D5 C4 G4 E4 G4 C4 G4 E4 G4
+            D4 A4 F4 A4 C4 G4 E4 G4 D4 A4 F4 A4 D4 A4 F4 .
+          `),
+          bass: parseSteps(`
+            D2 . . . D3 . . . C2 . . . D2 . . .
+            D2 . . . G2 . . . F2 . . . D2 . . .
+            F2 . . . F3 . . . C2 . . . C3 . . .
+            D2 . . . G2 . . . C2 . . . D2 . . .
+            D2 . . . A2 . . . C2 . . . A2 . . .
+            G2 . . . C2 . . . D2 . . . A2 . . .
+            F2 . . . G2 . . . C2 . . . C3 . . .
+            D2 . . . C2 . . . D2 . A2 . D2 . . .
+          `),
+          perc: parseSteps(`
+            K . T . S . T . K . T . S . T .
+            K . T . S . T . K . T K S . T .
+            K . T . S . T . K . T . S . T .
+            K . T . S . T . K . T K S . T .
+            K . T . S . T . K . T . S . T .
+            K . T . S . T . K . T K S . T .
+            K . T . S . T . K . T . S . T .
+            K . T . S . T . K . S . K . T .
+          `)
+        },
+        {
+          // Song 2: Bouncy 16-bit winter arcade sleigh bells & celesta (G Major, 118 BPM)
+          label: '♫ 2',
+          title: '♫ 2: NORDIC SLEIGH',
+          bpm: 118,
+          leadType: 'celesta',
+          lead: parseSteps(`
+            G5 . B5 . D5 . G5 . A5 . Fs5 . G5 . . .
+            E5 . G5 . C6 . B5 A5 G5 . Fs5 . D5 . . .
+            G5 . B5 . D5 . G5 . A5 . B5 . C6 . . .
+            B5 . A5 . G5 . Fs5 . G5 . . . . . . .
+            D5 . G5 . B5 . A5 G5 E5 . A5 . C6 . . .
+            Fs5 . A5 . D5 . Fs5 . G5 . B5 . D5 . . .
+            C6 . B5 . A5 . G5 . Fs5 . E5 . D5 . . .
+            G5 . A5 . B5 . A5 Fs5 G5 . . . G5 . . .
+          `),
+          lute: parseSteps(`
+            G4 D5 B4 D5 G4 D5 B4 D5 D4 A4 Fs4 A4 G4 D5 B4 D5
+            C4 G4 E4 G4 C4 G4 E4 G4 D4 A4 Fs4 A4 D4 A4 Fs4 A4
+            G4 D5 B4 D5 G4 D5 B4 D5 C4 G4 E4 G4 C4 G4 E4 G4
+            D4 A4 Fs4 A4 D4 A4 Fs4 A4 G4 D5 B4 D5 G4 D5 B4 .
+            G4 D5 B4 D5 G4 D5 B4 D5 C4 G4 E4 G4 C4 G4 E4 G4
+            D4 A4 Fs4 A4 D4 A4 Fs4 A4 G4 D5 B4 D5 G4 D5 B4 D5
+            C4 G4 E4 G4 A3 E4 C4 E4 D4 A4 Fs4 A4 D4 A4 Fs4 A4
+            G4 D5 B4 D5 D4 A4 Fs4 A4 G4 D5 B4 D5 G4 . . .
+          `),
+          bass: parseSteps(`
+            G2 . . . B2 . . . D2 . . . G2 . . .
+            C2 . . . E2 . . . D2 . . . D3 . . .
+            G2 . . . B2 . . . C2 . . . C3 . . .
+            D2 . . . D3 . . . G2 . D2 . G2 . . .
+            G2 . . . B2 . . . C2 . . . E2 . . .
+            D2 . . . Fs3 . . . G2 . . . B2 . . .
+            C2 . . . A2 . . . D2 . . . D3 . . .
+            G2 . . . D2 . . . G2 . D2 . G2 . . .
+          `),
+          perc: parseSteps(`
+            K T T T S T T T K T T T S T T T
+            K T T T S T T T K T T K S T T T
+            K T T T S T T T K T T T S T T T
+            K T T T S T T T K T S T K T T .
+            K T T T S T T T K T T T S T T T
+            K T T T S T T T K T T K S T T T
+            K T T T S T T T K T T T S T T T
+            K T T T S T T T K T S T K T T .
+          `)
+        },
+        {
+          // Song 3: Heroic Amiga winter adventure anthem (A Minor / C Major, 110 BPM)
+          label: '♫ 3',
+          title: '♫ 3: AURORA QUEST',
+          bpm: 110,
+          leadType: 'synth',
+          lead: parseSteps(`
+            A4 . C5 . E5 . A5 . G5 . E5 . D5 . . .
+            C5 . E5 . G5 . F5 E5 D5 . B4 . E5 . . .
+            A4 . C5 . E5 . A5 . B5 . A5 . G5 . . .
+            F5 . E5 . D5 . C5 B4 A4 . . . . . . .
+            C5 . G5 . E5 . C5 . D5 . A5 . F5 . . .
+            E5 . B5 . Gs4 . E5 . A5 . E5 . C5 . . .
+            F5 . A5 . G5 . F5 E5 D5 . F5 . E5 . . .
+            A5 . G5 . E5 . C5 B4 A4 . . . A4 . . .
+          `),
+          lute: parseSteps(`
+            A3 E4 C4 E4 A3 E4 C4 E4 G3 D4 B3 D4 G3 D4 B3 D4
+            C4 G4 E4 G4 C4 G4 E4 G4 E3 B3 Gs3 B3 E3 B3 Gs3 B3
+            A3 E4 C4 E4 A3 E4 C4 E4 G3 D4 B3 D4 G3 D4 B3 D4
+            F3 C4 A3 C4 E3 B3 Gs3 B3 A3 E4 C4 E4 A3 E4 C4 .
+            C4 G4 E4 G4 C4 G4 E4 G4 D4 A4 F4 A4 D4 A4 F4 A4
+            E3 B3 Gs3 B3 E3 B3 Gs3 B3 A3 E4 C4 E4 A3 E4 C4 E4
+            F3 C4 A3 C4 G3 D4 B3 D4 D4 A4 F4 A4 E3 B3 Gs3 B3
+            A3 E4 C4 E4 E3 B3 Gs3 B3 A3 E4 C4 E4 A3 . . .
+          `),
+          bass: parseSteps(`
+            A2 . . . A2 . E2 . G2 . . . G2 . D2 .
+            C2 . . . C2 . G2 . E2 . . . E2 . B2 .
+            A2 . . . A2 . E2 . G2 . . . G2 . D2 .
+            F2 . . . E2 . . . A2 . E2 . A2 . . .
+            C2 . . . C3 . . . D2 . . . D3 . . .
+            E2 . . . E3 . . . A2 . . . A3 . . .
+            F2 . . . G2 . . . D2 . . . E2 . . .
+            A2 . . . E2 . . . A2 . E2 . A2 . . .
+          `),
+          perc: parseSteps(`
+            K . T . S . T K K . T . S . T .
+            K . T . S . T K K . T K S . T .
+            K . T . S . T K K . T . S . T .
+            K . T . S . T . K . S . K . T .
+            K . T . S . T K K . T . S . T .
+            K . T . S . T K K . T K S . T .
+            K . T . S . T K K . T . S . T .
+            K . T . S . T . K . S . K . T .
+          `)
+        }
       ];
 
       class AmigaAudioEngine {
@@ -1653,12 +1662,12 @@
           this.sfxGain = null;
           this.echoInput = null;
           this.noiseBuf = null;
-          this.soundMode = 0; // 0 = Song 1, 1 = Song 2, 2 = Song 3, 3 = OFF
-          this.tempoMult = 1.0;
-          this.stepIdx = 0;
-          this.nextNoteTime = 0;
-          this.schedulerId = null;
+          this.soundMode = 0; // 0: Song 1, 1: Song 2, 2: Song 3, 3: OFF
           this.isRunning = false;
+          this.schedulerId = null;
+          this.nextNoteTime = 0;
+          this.stepIdx = 0;
+          this.tempoMult = 1.0;
         }
 
         ensureContext() {
@@ -2234,41 +2243,49 @@
           ssFb.classList.add('active');
         };
 
-        const showBadgeImg = () => {
-          menuImg.src = LOGO_SRC;
+        const showBadgeImg = (src) => {
+          menuImg.src = src;
           menuImg.classList.add('active', 'badge-fallback');
           menuCvs.classList.remove('active');
           menuFb.classList.remove('active');
-          ssImg.src = LOGO_SRC;
+          ssImg.src = src;
           ssImg.classList.add('active', 'badge-fallback');
           ssCvs.classList.remove('active');
           ssFb.classList.remove('active');
         };
 
-        const loader = new Image();
-        loader.crossOrigin = 'anonymous';
-        loader.onload = () => {
-          try {
-            const ok1 = removeWhiteBackground(loader, menuCvs);
-            const ok2 = removeWhiteBackground(loader, ssCvs);
-            if (ok1 && ok2) {
-              menuCvs.classList.add('active');
-              menuImg.classList.remove('active');
-              menuFb.classList.remove('active');
-              ssCvs.classList.add('active');
-              ssImg.classList.remove('active');
-              ssFb.classList.remove('active');
-            } else {
-              showBadgeImg();
-            }
-          } catch (_) {
-            showBadgeImg();
+        const tryLoadLogo = (index) => {
+          if (index >= LOGO_CANDIDATES.length) {
+            showFallback();
+            return;
           }
+          const src = LOGO_CANDIDATES[index];
+          const loader = new Image();
+          loader.onload = () => {
+            try {
+              const ok1 = removeWhiteBackground(loader, menuCvs);
+              const ok2 = removeWhiteBackground(loader, ssCvs);
+              if (ok1 && ok2) {
+                menuCvs.classList.add('active');
+                menuImg.classList.remove('active');
+                menuFb.classList.remove('active');
+                ssCvs.classList.add('active');
+                ssImg.classList.remove('active');
+                ssFb.classList.remove('active');
+              } else {
+                showBadgeImg(src);
+              }
+            } catch (_) {
+              showBadgeImg(src);
+            }
+          };
+          loader.onerror = () => {
+            tryLoadLogo(index + 1);
+          };
+          loader.src = src;
         };
-        loader.onerror = () => {
-          showFallback();
-        };
-        loader.src = LOGO_SRC;
+
+        tryLoadLogo(0);
       }
 
       /* =========================================================================
