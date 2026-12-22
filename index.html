@@ -1,3 +1,5 @@
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -264,6 +266,32 @@
       padding: 12px 14px;
       box-shadow: inset -3px -3px 0 #0f572d, inset 3px 3px 0 #8cf0b5, 0 4px 0 #070a18;
       width: 100%;
+    }
+
+    .btn-poster {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 65%, #0369a1 100%);
+      border-color: #bae6fd;
+      color: #fff;
+      font-size: 12px;
+      padding: 10px 14px;
+      box-shadow: inset -2px -2px 0 #075985, inset 2px 2px 0 #7dd3fc, 0 4px 0 #070a18;
+      flex: 1;
+    }
+
+    .btn-danger-small {
+      background: #451a24;
+      border-color: #f87171;
+      color: #fecaca;
+      font-size: 11px;
+      padding: 10px 12px;
+      box-shadow: inset -2px -2px 0 #260b11, inset 2px 2px 0 #7f1d1d, 0 4px 0 #070a18;
+      min-width: 88px;
+    }
+    .btn-danger-small.confirming {
+      background: linear-gradient(180deg, #ff5964 0%, #dc2626 100%);
+      border-color: #fef08a;
+      color: #fff;
+      animation: pulseGold 0.35s infinite alternate;
     }
 
     canvas.pixel-art {
@@ -551,7 +579,7 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       min-height: 0;
     }
 
@@ -582,6 +610,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
       padding: 8px 10px;
       background: rgba(11, 16, 38, 0.75);
       border: 2px solid #2b3c75;
@@ -594,11 +623,27 @@
       background: rgba(255, 212, 59, 0.14);
       color: var(--gold);
     }
-    .hs-rank { width: 32px; color: var(--text-dim); }
+    .hs-row.top2 {
+      border-color: #cbd5e1;
+      background: rgba(203, 213, 225, 0.1);
+    }
+    .hs-row.top3 {
+      border-color: #d97706;
+      background: rgba(217, 119, 6, 0.12);
+    }
+    .hs-rank { width: 28px; color: var(--text-dim); flex-shrink: 0; }
     .hs-row.top1 .hs-rank { color: var(--gold); }
     .hs-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .hs-time { color: var(--green); text-align: right; }
+    .hs-date { font-size: 9px; color: var(--text-dim); white-space: nowrap; flex-shrink: 0; }
+    .hs-time { color: var(--green); text-align: right; min-width: 60px; flex-shrink: 0; }
     .hs-row.top1 .hs-time { color: var(--gold); }
+
+    .hs-actions {
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
+      width: 100%;
+    }
 
     /* ================= SCREEN 5: GAMEPLAY ================= */
     #screen-game {
@@ -625,13 +670,20 @@
       color: #fff;
       font-family: var(--font-pixel);
       font-weight: 900;
-      font-size: 12px;
+      font-size: 11px;
       padding: 6px 8px;
       border-radius: 4px;
       cursor: pointer;
       box-shadow: inset -2px -2px 0 #141c3b, 0 2px 0 #070a18;
       touch-action: none;
       flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .btn-hud-exit.confirming {
+      background: #dc2626;
+      border-color: #fef08a;
+      color: #fef08a;
+      animation: pulseGold 0.35s infinite alternate;
     }
     .btn-hud-exit:active {
       transform: translateY(2px);
@@ -752,6 +804,35 @@
       text-shadow: 2px 2px 0 #070a18;
     }
 
+    #pause-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      background: rgba(7, 10, 24, 0.78);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: center;
+      padding: 16px;
+    }
+    #pause-overlay.open {
+      display: flex;
+    }
+    .pause-title {
+      font-size: 32px;
+      color: var(--gold);
+      text-shadow: 3px 3px 0 #070a18;
+      letter-spacing: 3px;
+    }
+    .pause-sub {
+      font-size: 11px;
+      color: var(--cyan);
+      text-shadow: 2px 2px 0 #070a18;
+    }
+
     #final-stretch-banner {
       position: absolute;
       top: 10px;
@@ -799,11 +880,11 @@
       min-height: 82px;
       touch-action: none;
       text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.65);
-      transition: transform 0.04s, filter 0.04s;
+      transition: transform 0.04s, filter 0.04s, box-shadow 0.08s;
     }
     .ctrl-btn:active, .ctrl-btn.pressed {
       transform: translateY(4px) scale(0.97);
-      filter: brightness(1.15);
+      filter: brightness(1.18);
     }
     .ctrl-btn.locked {
       opacity: 0.45;
@@ -814,6 +895,19 @@
       background: linear-gradient(180deg, #ff922b 0%, #c92a2a 100%) !important;
       border-color: #ffe8cc !important;
       box-shadow: inset -3px -3px 0 #7a111c, 0 0 14px rgba(255, 89, 94, 0.9) !important;
+    }
+    /* Diegetic A ↔ B cue pulse during first 55m */
+    .ctrl-btn.cue-pulse {
+      border-color: var(--gold) !important;
+      box-shadow:
+        0 0 0 3px var(--gold),
+        0 0 18px rgba(255, 212, 59, 0.95),
+        inset 0 0 10px rgba(255, 255, 255, 0.35) !important;
+      animation: cuePulse 0.42s ease-in-out infinite alternate;
+    }
+    @keyframes cuePulse {
+      from { transform: scale(1); filter: brightness(1.08); }
+      to   { transform: scale(1.04); filter: brightness(1.25); }
     }
 
     .ctrl-a {
@@ -882,8 +976,8 @@
     }
 
     .result-portrait-box {
-      width: 164px;
-      height: 164px;
+      width: 152px;
+      height: 152px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -916,8 +1010,16 @@
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
       flex-shrink: 0;
+    }
+    .result-actions-row {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+    }
+    .result-actions-row .btn {
+      flex: 1;
     }
 
     /* ================= SCREENSHOT MODE OVERLAY ================= */
@@ -1280,6 +1382,11 @@
         </div>
         <ol id="hs-list" class="leaderboard-list"></ol>
       </div>
+
+      <div class="hs-actions">
+        <button id="btn-hs-poster" type="button" class="btn btn-poster">📸 POSTER</button>
+        <button id="btn-hs-clear" type="button" class="btn btn-danger-small">CLEAR</button>
+      </div>
     </section>
 
     <!-- ==================== SCREEN 5: GAMEPLAY ==================== -->
@@ -1307,6 +1414,10 @@
         <canvas id="game-canvas"></canvas>
         <div id="final-stretch-banner">⚡ FINAL 100m! FASTER SNOWBALLS! ⚡</div>
         <div id="game-overlay-msg"></div>
+        <div id="pause-overlay" role="button" aria-label="Resume Game">
+          <div class="pause-title">PAUSED</div>
+          <div class="pause-sub">TAP TO RESUME</div>
+        </div>
       </div>
 
       <div class="control-deck">
@@ -1325,7 +1436,7 @@
       </div>
     </section>
 
-    <!-- ==================== SCREEN 6: RESULT SCREEN ==================== -->
+    <!-- ==================== SCREEN 6: RESULT SCREEN ================= -->
     <section id="screen-result" class="screen">
       <div class="screen-header">
         <button id="btn-result-back" type="button" class="btn btn-back">← BACK</button>
@@ -1338,7 +1449,10 @@
         </div>
 
         <div class="result-actions">
-          <button id="btn-result-highscore" type="button" class="btn btn-green">★ HIGHSCORE</button>
+          <div class="result-actions-row">
+            <button id="btn-result-highscore" type="button" class="btn btn-green">★ SCORES</button>
+            <button id="btn-result-poster" type="button" class="btn btn-poster">📸 POSTER</button>
+          </div>
           <button id="btn-result-restart" type="button" class="btn btn-primary">↻ RESTART</button>
         </div>
 
@@ -1409,6 +1523,23 @@
       'use strict';
 
       /* =========================================================================
+         0. MANAGED TIMEOUTS (cleared cleanly on restart / exit)
+         ========================================================================= */
+      const managedTimeouts = new Set();
+      function setManagedTimeout(fn, delay) {
+        const id = setTimeout(() => {
+          managedTimeouts.delete(id);
+          fn();
+        }, delay);
+        managedTimeouts.add(id);
+        return id;
+      }
+      function clearManagedTimeouts() {
+        managedTimeouts.forEach((id) => clearTimeout(id));
+        managedTimeouts.clear();
+      }
+
+      /* =========================================================================
          1. CUSTOM CHARACTER IMAGES (Drop in image URLs or Data URIs later)
          ========================================================================= */
       const CHARACTER_CUSTOM_IMAGES = {
@@ -1437,7 +1568,7 @@
       });
 
       /* =========================================================================
-         2. CHARACTER ROSTER (9 Visually Distinct Characters; Equalized Physics)
+         2. CHARACTER ROSTER (9 Visually Distinct Characters; Stat-Driven Physics)
          ========================================================================= */
       const CHARACTERS = [
         {
@@ -1527,8 +1658,6 @@
 
       const SONGS = [
         {
-          // Song 1: Pastoral Amiga "The Settlers" Medieval Village (108 BPM, D Dorian)
-          // Gentle wooden recorder/flute, sparse plucked lute, warm acoustic wood bass, soft tabor drum
           label: '♫ 1',
           title: '♫ 1: SETTLERS VILLAGE',
           bpm: 108,
@@ -1578,8 +1707,6 @@
           `)
         },
         {
-          // Song 2: High-Energy 16-Bit Arcade Xmas Rave (134 BPM, C Major)
-          // Punchy chiptune square lead, bouncy off-beat bell stabs, octave-pumping synth bass, 4-on-the-floor arcade drums
           label: '♫ 2',
           title: '♫ 2: SANTA JINGLE RAVE',
           bpm: 134,
@@ -1629,8 +1756,6 @@
           `)
         },
         {
-          // Song 3: Atmospheric Nordic Synthwave / Heroic Winter Night (94 BPM, E Minor)
-          // Lush detuned synth-brass lead, pulsing icy 8th-note synth arp, heavy sustained sub-bass, epic half-time drums
           label: '♫ 3',
           title: '♫ 3: MIDNIGHT FJORD',
           bpm: 94,
@@ -1724,7 +1849,6 @@
             this.sfxGain = this.ctx.createGain();
             this.sfxGain.gain.value = this.soundMode === 3 ? 0 : 0.65;
 
-            // Warm filtered stereo echo send for Amiga room depth
             this.echoInput = this.ctx.createGain();
             this.echoInput.gain.value = 0.22;
             const delay = this.ctx.createDelay(0.6);
@@ -1746,7 +1870,6 @@
             comp.connect(this.masterGain);
             this.masterGain.connect(this.ctx.destination);
 
-            // Pre-generate short white-noise buffer for drums/tambourine
             const sr = this.ctx.sampleRate;
             this.noiseBuf = this.ctx.createBuffer(1, Math.floor(sr * 0.2), sr);
             const ch = this.noiseBuf.getChannelData(0);
@@ -1828,7 +1951,7 @@
           if (!this.ctx || !this.isRunning || this.soundMode === 3) return;
           if (this.ctx.state !== 'running') return;
           const song = SONGS[this.soundMode];
-          const stepDur = (60 / (song.bpm * this.tempoMult)) / 4; // 16th note
+          const stepDur = (60 / (song.bpm * this.tempoMult)) / 4;
           const lookahead = 0.12;
 
           while (this.nextNoteTime < this.ctx.currentTime + lookahead) {
@@ -1863,9 +1986,7 @@
         playLead(freq, t, dur, type) {
           const ctx = this.ctx;
           const g = ctx.createGain();
-
           if (type === 'flute') {
-            // Track 1: Warm wooden recorder/flute with soft 2nd harmonic & gentle vibrato
             const o1 = ctx.createOscillator();
             const o2 = ctx.createOscillator();
             const o2g = ctx.createGain();
@@ -1874,27 +1995,22 @@
             o1.frequency.setValueAtTime(freq, t);
             o2.frequency.setValueAtTime(freq * 2, t);
             o2g.gain.setValueAtTime(0.16, t);
-
             const vib = ctx.createOscillator();
             const vibG = ctx.createGain();
             vib.frequency.setValueAtTime(5.2, t);
             vibG.gain.setValueAtTime(freq * 0.009, t);
             vib.connect(vibG);
             vibG.connect(o1.frequency);
-
             g.gain.setValueAtTime(0.0001, t);
             g.gain.linearRampToValueAtTime(0.25, t + 0.03);
             g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-
             o1.connect(g);
             o2.connect(o2g);
             o2g.connect(g);
             this.connectToMusic(g, -0.25, true);
-
             o1.start(t); o2.start(t); vib.start(t);
             o1.stop(t + dur + 0.03); o2.stop(t + dur + 0.03); vib.stop(t + dur + 0.03);
           } else if (type === 'chip') {
-            // Track 2: Punchy 16-bit arcade square/pulse lead with crisp attack & festive sparkle
             const o1 = ctx.createOscillator();
             const o2 = ctx.createOscillator();
             const o2g = ctx.createGain();
@@ -1905,25 +2021,20 @@
             o1.frequency.exponentialRampToValueAtTime(freq, t + 0.018);
             o2.frequency.setValueAtTime(freq * 2, t);
             o2g.gain.setValueAtTime(0.18, t);
-
             flt.type = 'lowpass';
             flt.frequency.setValueAtTime(4200, t);
             flt.frequency.exponentialRampToValueAtTime(1600, t + dur);
-
             g.gain.setValueAtTime(0.0001, t);
             g.gain.linearRampToValueAtTime(0.17, t + 0.008);
             g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-
             o1.connect(flt);
             o2.connect(o2g);
             o2g.connect(flt);
             flt.connect(g);
             this.connectToMusic(g, -0.15, false);
-
             o1.start(t); o2.start(t);
             o1.stop(t + dur + 0.02); o2.stop(t + dur + 0.02);
           } else {
-            // Track 3: Lush detuned Nordic synth-brass with slow resonant filter swell
             const o1 = ctx.createOscillator();
             const o2 = ctx.createOscillator();
             const flt = ctx.createBiquadFilter();
@@ -1931,23 +2042,19 @@
             o2.type = 'sawtooth';
             o1.frequency.setValueAtTime(freq * 0.995, t);
             o2.frequency.setValueAtTime(freq * 1.005, t);
-
             flt.type = 'lowpass';
             flt.Q.value = 3.2;
             flt.frequency.setValueAtTime(450, t);
             flt.frequency.linearRampToValueAtTime(2600, t + Math.min(0.22, dur * 0.35));
             flt.frequency.exponentialRampToValueAtTime(650, t + dur);
-
             g.gain.setValueAtTime(0.0001, t);
             g.gain.linearRampToValueAtTime(0.15, t + 0.09);
             g.gain.setValueAtTime(0.13, t + dur * 0.65);
             g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-
             o1.connect(flt);
             o2.connect(flt);
             flt.connect(g);
             this.connectToMusic(g, -0.2, true);
-
             o1.start(t); o2.start(t);
             o1.stop(t + dur + 0.04); o2.stop(t + dur + 0.04);
           }
@@ -1958,14 +2065,12 @@
           const osc = ctx.createOscillator();
           const flt = ctx.createBiquadFilter();
           const g = ctx.createGain();
-
           if (type === 'stabs') {
-            // Track 2: Sparkling off-beat festive bell/chord stabs
             const o2 = ctx.createOscillator();
             osc.type = 'sine';
             o2.type = 'triangle';
             osc.frequency.setValueAtTime(freq, t);
-            o2.frequency.setValueAtTime(freq * 1.5, t); // 5th interval sparkle
+            o2.frequency.setValueAtTime(freq * 1.5, t);
             g.gain.setValueAtTime(0.0001, t);
             g.gain.linearRampToValueAtTime(0.15, t + 0.006);
             g.gain.exponentialRampToValueAtTime(0.001, t + dur * 0.85);
@@ -1975,7 +2080,6 @@
             osc.start(t); o2.start(t);
             osc.stop(t + dur); o2.stop(t + dur);
           } else if (type === 'syntharp') {
-            // Track 3: Resonant crystalline synthwave arpeggio
             osc.type = 'sawtooth';
             osc.frequency.setValueAtTime(freq, t);
             flt.type = 'bandpass';
@@ -1991,7 +2095,6 @@
             osc.start(t);
             osc.stop(t + dur * 1.3);
           } else {
-            // Track 1: Warm plucked medieval lute
             osc.type = 'sawtooth';
             osc.frequency.setValueAtTime(freq, t);
             flt.type = 'lowpass';
@@ -2013,9 +2116,7 @@
           const osc = ctx.createOscillator();
           const flt = ctx.createBiquadFilter();
           const g = ctx.createGain();
-
           if (type === 'octave') {
-            // Track 2: Punchy pumping euro-arcade synth bass
             osc.type = 'sawtooth';
             osc.frequency.setValueAtTime(freq, t);
             flt.type = 'lowpass';
@@ -2026,7 +2127,6 @@
             g.gain.linearRampToValueAtTime(0.24, t + 0.006);
             g.gain.exponentialRampToValueAtTime(0.001, t + dur);
           } else if (type === 'sub') {
-            // Track 3: Deep, rumbling sustained synthwave sub-bass
             osc.type = 'sawtooth';
             osc.frequency.setValueAtTime(freq, t);
             flt.type = 'lowpass';
@@ -2036,7 +2136,6 @@
             g.gain.setValueAtTime(0.26, t + dur * 0.7);
             g.gain.exponentialRampToValueAtTime(0.001, t + dur);
           } else {
-            // Track 1: Mellow woody acoustic bass
             osc.type = 'triangle';
             osc.frequency.setValueAtTime(freq, t);
             flt.type = 'lowpass';
@@ -2045,7 +2144,6 @@
             g.gain.linearRampToValueAtTime(0.32, t + 0.015);
             g.gain.exponentialRampToValueAtTime(0.001, t + dur);
           }
-
           osc.connect(flt);
           flt.connect(g);
           this.connectToMusic(g, 0.0, false);
@@ -2060,19 +2158,16 @@
             const g = ctx.createGain();
             osc.type = 'sine';
             if (type === 'arcade') {
-              // Tight, punchy 4-on-the-floor kick
               osc.frequency.setValueAtTime(190, t);
               osc.frequency.exponentialRampToValueAtTime(42, t + 0.11);
               g.gain.setValueAtTime(0.36, t);
               g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
             } else if (type === 'epic') {
-              // Deep cinematic tom/kick
               osc.frequency.setValueAtTime(115, t);
               osc.frequency.exponentialRampToValueAtTime(36, t + 0.24);
               g.gain.setValueAtTime(0.38, t);
               g.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
             } else {
-              // Soft wooden medieval tabor frame drum
               osc.frequency.setValueAtTime(135, t);
               osc.frequency.exponentialRampToValueAtTime(62, t + 0.08);
               g.gain.setValueAtTime(0.22, t);
@@ -2088,19 +2183,16 @@
             const flt = ctx.createBiquadFilter();
             const g = ctx.createGain();
             if (type === 'arcade') {
-              // Crisp 16-bit arcade clap/snare
               flt.type = 'bandpass';
               flt.frequency.setValueAtTime(2200, t);
               g.gain.setValueAtTime(0.18, t);
               g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
             } else if (type === 'epic') {
-              // Huge echoing 80s gated snare
               flt.type = 'lowpass';
               flt.frequency.setValueAtTime(3200, t);
               g.gain.setValueAtTime(0.24, t);
               g.gain.exponentialRampToValueAtTime(0.001, t + 0.19);
             } else {
-              // Soft wooden rim/tabor tap
               flt.type = 'bandpass';
               flt.frequency.setValueAtTime(1100, t);
               g.gain.setValueAtTime(0.11, t);
@@ -2141,6 +2233,23 @@
           g.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
           o.connect(g); g.connect(this.sfxGain);
           o.start(t); o.stop(t + 0.06);
+        }
+
+        playPickup(isGlogg) {
+          if (this.soundMode === 3 || !this.ensureContext()) return;
+          const t = this.ctx.currentTime;
+          const freqs = isGlogg ? [523.25, 659.25, 783.99, 1046.50] : [880, 1174.66];
+          freqs.forEach((f, idx) => {
+            const st = t + idx * 0.055;
+            const o = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            o.type = isGlogg ? 'triangle' : 'square';
+            o.frequency.setValueAtTime(f, st);
+            g.gain.setValueAtTime(0.18, st);
+            g.gain.exponentialRampToValueAtTime(0.001, st + 0.14);
+            o.connect(g); g.connect(this.sfxGain);
+            o.start(st); o.stop(st + 0.15);
+          });
         }
 
         playCountdown(isGo) {
@@ -2186,13 +2295,11 @@
           o.start(t); o.stop(t + 0.13);
         }
 
-        // Synthesized "ooohr-ho!" vocal sound on present hit
         playOoohrHo() {
           if (this.soundMode === 3 || !this.ensureContext()) return;
           const ctx = this.ctx;
           const t = ctx.currentTime;
 
-          // Syllable 1: "ooohr-"
           const o1 = ctx.createOscillator();
           const f1 = ctx.createBiquadFilter();
           const g1 = ctx.createGain();
@@ -2209,7 +2316,6 @@
           o1.connect(f1); f1.connect(g1); g1.connect(this.sfxGain);
           o1.start(t); o1.stop(t + 0.28);
 
-          // Syllable 2: "-ho!"
           const t2 = t + 0.26;
           const o2 = ctx.createOscillator();
           const f2 = ctx.createBiquadFilter();
@@ -2334,7 +2440,6 @@
           if (y < h - 1) pushIfWhite(x, y + 1);
         }
 
-        // Soft edge feathering on pixels adjacent to removed background
         for (let y = 1; y < h - 1; y++) {
           for (let x = 1; x < w - 1; x++) {
             const idx = y * w + x;
@@ -2416,8 +2521,16 @@
       }
 
       /* =========================================================================
-         5. LEADERBOARD STORAGE
+         5. LEADERBOARD STORAGE (With Short Dates & Clear Confirmation)
          ========================================================================= */
+      function formatShortDate(d) {
+        try {
+          return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        } catch (_) {
+          return 'Dec';
+        }
+      }
+
       function loadScores() {
         try {
           localStorage.removeItem('tobys_santa_run_scores_v1');
@@ -2438,7 +2551,11 @@
       function saveScore(name, time) {
         const scores = loadScores();
         const prevBest = scores.length > 0 ? scores[0].time : Infinity;
-        const entry = { name, time: Math.round(time * 1000) / 1000 };
+        const entry = {
+          name,
+          time: Math.round(time * 1000) / 1000,
+          date: formatShortDate(new Date())
+        };
         scores.push(entry);
         scores.sort((a, b) => a.time - b.time);
         const rank = scores.indexOf(entry) + 1;
@@ -2451,6 +2568,12 @@
           rank,
           isNewHighScore: entry.time < prevBest
         };
+      }
+
+      function clearScores() {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (_) {}
       }
 
       function renderHighScoreList() {
@@ -2469,18 +2592,28 @@
         }
         scores.forEach((entry, idx) => {
           const li = document.createElement('li');
-          li.className = 'hs-row' + (idx === 0 ? ' top1' : '');
+          const topCls = idx === 0 ? ' top1' : (idx === 1 ? ' top2' : (idx === 2 ? ' top3' : ''));
+          li.className = 'hs-row' + topCls;
+
           const rankSpan = document.createElement('span');
           rankSpan.className = 'hs-rank';
-          rankSpan.textContent = idx === 0 ? '👑' : (idx + 1) + '.';
+          rankSpan.textContent = idx === 0 ? '🥇' : (idx === 1 ? '🥈' : (idx === 2 ? '🥉' : (idx + 1) + '.'));
+
           const nameSpan = document.createElement('span');
           nameSpan.className = 'hs-name';
           nameSpan.textContent = entry.name;
+
+          const dateSpan = document.createElement('span');
+          dateSpan.className = 'hs-date';
+          dateSpan.textContent = entry.date || '';
+
           const timeSpan = document.createElement('span');
           timeSpan.className = 'hs-time';
           timeSpan.textContent = entry.time.toFixed(3) + 's';
+
           li.appendChild(rankSpan);
           li.appendChild(nameSpan);
+          if (entry.date) li.appendChild(dateSpan);
           li.appendChild(timeSpan);
           listEl.appendChild(li);
         });
@@ -2497,7 +2630,6 @@
         ctx.clearRect(0, 0, W, H);
         ctx.imageSmoothingEnabled = false;
 
-        // Optional custom image override
         const customImg = loadedCustomImages[ch.id];
         if (customImg && customImg.complete && customImg.naturalWidth > 0) {
           ctx.drawImage(customImg, 0, 0, W, H);
@@ -2515,15 +2647,12 @@
         const bob = mood === 'happy' ? Math.round(Math.sin(t * 9) * 0.9) : (mood === 'tired' ? Math.round(Math.sin(t * 3) * 0.4) : 0);
 
         if (ch.isSnowman) {
-          // Snowman portrait: top hat, coal eyes, carrot nose, blue scarf
           px(7, 2 + bob, 10, 4, '#111827');
           px(5, 6 + bob, 14, 2, '#1e293b');
           px(7, 5 + bob, 10, 1, '#e63946');
-          // Head
           px(7, 8 + bob, 10, 7, '#f8fafc');
           px(6, 9 + bob, 12, 5, '#ffffff');
           px(7, 14 + bob, 10, 1, '#bae6fd');
-          // Eyes
           if (mood === 'happy') {
             px(9, 10 + bob, 2, 1, '#0f172a');
             px(13, 10 + bob, 2, 1, '#0f172a');
@@ -2531,31 +2660,23 @@
             px(9, 10 + bob, 2, 2, '#0f172a');
             px(13, 10 + bob, 2, 2, '#0f172a');
           }
-          // Carrot nose
           px(11, 11 + bob, 4, 2, '#ff6b00');
-          // Smile
           px(9, 13 + bob, 1, 1, '#0f172a');
           px(10, 14 + bob, 4, 1, '#0f172a');
           px(14, 13 + bob, 1, 1, '#0f172a');
-          // Blue scarf
           px(6, 15 + bob, 12, 2, '#0284c7');
           px(14, 17 + bob, 3, 4, '#38bdf8');
-          // Snow body + coal buttons
           px(5, 17, 14, 6, '#f1f5f9');
           px(11, 18, 2, 2, '#0f172a');
           px(11, 21, 2, 2, '#0f172a');
           return;
         }
 
-        // ---- HUMAN CHARACTER PORTRAITS (Distinct outfits & headgear) ----
-        // Shoulders / Torso (y: 16..23)
         if (ch.id === 'Geir') {
-          // Cyan & white alpine ski jacket
           px(4, 16, 16, 7, '#0891b2');
           px(5, 16, 14, 3, '#00f5d4');
           px(11, 16, 2, 7, '#ffffff');
         } else if (ch.id === 'Ole') {
-          // Red & black lumberjack plaid flannel
           px(4, 16, 16, 7, '#b91c1c');
           px(6, 16, 2, 7, '#1f2937');
           px(11, 16, 2, 7, '#1f2937');
@@ -2563,36 +2684,30 @@
           px(4, 18, 16, 2, '#7f1d1d');
           px(4, 21, 16, 1, '#1f2937');
         } else if (ch.id === 'Stigas') {
-          // Green athletic tracksuit with white stripes
           px(4, 16, 16, 7, '#15803d');
           px(4, 16, 2, 7, '#ffffff');
           px(18, 16, 2, 7, '#ffffff');
           px(11, 16, 2, 7, '#86efac');
         } else if (ch.id === 'Matias') {
-          // Navy Nordic snowflake sweater
           px(4, 16, 16, 7, '#1e3a8a');
           px(5, 18, 14, 2, '#93c5fd');
           px(6, 18, 2, 2, '#ffffff');
           px(11, 18, 2, 2, '#ffffff');
           px(16, 18, 2, 2, '#ffffff');
         } else if (ch.id === 'G.A') {
-          // Slate engineer jacket + collared shirt
           px(4, 16, 16, 7, '#334155');
           px(9, 16, 6, 4, '#e2e8f0');
           px(11, 17, 2, 5, '#0284c7');
         } else if (ch.id === 'Steffen') {
-          // Yellow/black hazard vest
           px(4, 16, 16, 7, '#1f2937');
           px(6, 16, 12, 7, '#facc15');
           px(6, 19, 12, 2, '#111827');
           px(11, 16, 2, 7, '#e63946');
         } else if (ch.id === 'TBM') {
-          // Offshore safety-orange coveralls with reflective silver strips
           px(4, 16, 16, 7, '#ea580c');
           px(4, 18, 16, 2, '#e2e8f0');
           px(11, 16, 2, 7, '#9a3412');
         } else if (ch.id === 'Jan E') {
-          // Purple hoodie + neck headphones
           px(4, 16, 16, 7, '#6b21a8');
           px(9, 17, 6, 6, '#9333ea');
           px(6, 16, 3, 3, '#1e293b');
@@ -2601,48 +2716,38 @@
           px(16, 17, 1, 1, '#38bdf8');
         }
 
-        // Neck & Head
         px(10, 14 + bob, 4, 3, ch.skin);
         px(7, 6 + bob, 10, 9, ch.skin);
         px(6, 8 + bob, 1, 4, ch.skin);
         px(17, 8 + bob, 1, 4, ch.skin);
 
-        // Santa Hat or Character Headgear
         if (ch.id === 'Stigas') {
-          // Red & white sweatband + spiky hair
           px(7, 4 + bob, 10, 3, ch.hair);
           px(6, 7 + bob, 12, 2, '#e63946');
           px(8, 7 + bob, 8, 1, '#ffffff');
         } else if (ch.id === 'TBM') {
-          // Offshore yellow hard hat
           px(7, 3 + bob, 10, 4, '#facc15');
           px(5, 6 + bob, 14, 2, '#eab308');
           px(10, 4 + bob, 4, 2, '#fef08a');
         } else {
-          // Festive Santa Hat
           px(7, 2 + bob, 10, 4, '#d62828');
           px(15, 3 + bob, 4, 3, '#d62828');
           px(18, 5 + bob, 3, 3, '#ffffff');
           px(6, 5 + bob, 12, 2, '#ffffff');
         }
 
-        // Hair peeks
         px(6, 7 + bob, 2, 3, ch.hair);
         px(16, 7 + bob, 2, 3, ch.hair);
 
-        // Eyes / Goggles / Glasses
         if (ch.id === 'Geir') {
-          // Cyan ski goggles on forehead/eyes
           px(7, 8 + bob, 10, 3, '#0f172a');
           px(8, 9 + bob, 3, 2, '#00f5d4');
           px(13, 9 + bob, 3, 2, '#00f5d4');
         } else if (ch.id === 'Steffen') {
-          // Blast goggles
           px(7, 8 + bob, 10, 3, '#334155');
           px(8, 9 + bob, 3, 2, '#fde047');
           px(13, 9 + bob, 3, 2, '#fde047');
         } else if (ch.id === 'G.A') {
-          // Engineer glasses
           px(7, 9 + bob, 4, 3, '#0f172a');
           px(13, 9 + bob, 4, 3, '#0f172a');
           px(11, 10 + bob, 2, 1, '#0f172a');
@@ -2658,14 +2763,11 @@
           }
         }
 
-        // Facial hair / Mouth
         if (ch.id === 'Ole') {
-          // Big brown lumberjack beard
           px(6, 12 + bob, 12, 4, '#3d2314');
           px(8, 15 + bob, 8, 2, '#3d2314');
           px(10, 13 + bob, 4, 1, '#ffcdb2');
         } else if (ch.id === 'Matias') {
-          // Mustache
           px(9, 12 + bob, 6, 1, ch.hair);
           px(10, 13 + bob, 4, 1, '#7f1d1d');
         } else {
@@ -2679,27 +2781,31 @@
           }
         }
 
-        // Rosy cheeks for high promille
         if (ch.promille >= 4) {
           px(7, 11 + bob, 2, 1, '#ff758f');
           px(15, 11 + bob, 2, 1, '#ff758f');
         }
 
-        // Sweat drop if tired
         if (mood === 'tired') {
           const dropY = 8 + Math.floor((t * 4) % 4);
           px(17, dropY, 1, 2, '#38bdf8');
         }
       }
 
-      // Larger, clumsier flailing in-game runner (s = 4.2)
-      function drawRunnerSprite(ctx, ch, x, y, runCycle, airborne, flipAngle, stumbleTimer) {
+      function drawRunnerSprite(ctx, ch, x, y, runCycle, airborne, flipAngle, stumbleTimer, gloggBoost) {
         const s = 4.2;
         ctx.save();
         const pivotY = y - 8 * s;
         ctx.translate(Math.round(x), Math.round(pivotY));
 
-        // Clumsy lean + drunk promille wobble + stumble tilt
+        // Warm golden aura during Gløgg boost
+        if (gloggBoost > 0) {
+          ctx.fillStyle = 'rgba(255, 212, 59, 0.25)';
+          ctx.beginPath();
+          ctx.arc(0, 0, 26 + Math.sin(runCycle * 3) * 3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
         const wobble = ch.promille >= 3 ? Math.sin(runCycle * 1.4) * 0.08 * (ch.promille / 5) : 0;
         const clumsyLean = airborne ? -0.14 : (0.14 + Math.sin(runCycle * 2) * 0.09 + wobble);
         const stumbleRot = stumbleTimer > 0 ? Math.sin(stumbleTimer * 28) * 0.28 : 0;
@@ -2716,33 +2822,25 @@
         };
 
         if (ch.isSnowman) {
-          // Clumsy running Snowman with flailing twig arms & bobbing top hat
-          // Back twig arm
           r(-5 + oppStride * 3, -4 + bob - oppStride * 1.5, 4, 1.3, '#5c4033');
-          // Lower snowball + flailing stubby boots
           r(-3.5 + stride * 3.2, 4.5 + bob, 3.2, 3, '#1e293b');
           r(0.5 + oppStride * 3.2, 4.5 + bob, 3.2, 3, '#1e293b');
           r(-4.5, -1 + bob, 9, 6.5, '#f1f5f9');
           r(1, 0.5 + bob, 1.3, 1.3, '#0f172a');
           r(1, 3 + bob, 1.3, 1.3, '#0f172a');
-          // Blue scarf
           r(-4, -2 + bob, 8, 1.6, '#0284c7');
           r(-6.5, -1.5 + bob + Math.sin(runCycle) * 0.8, 3, 1.4, '#38bdf8');
-          // Head
           r(-3.5, -7.2 + bob + headBob, 7, 5.4, '#ffffff');
           r(1.2, -5.8 + bob + headBob, 1.2, 1.2, '#0f172a');
           r(3.2, -5 + bob + headBob, 2.8, 1.2, '#ff6b00');
-          // Bobbing Top Hat
           r(-4.5, -8.4 + bob + headBob, 9, 1.3, '#1e293b');
           r(-3.2, -11.5 + bob + headBob, 6.4, 3.2, '#111827');
           r(-3.2, -9.2 + bob + headBob, 6.4, 0.9, '#e63946');
-          // Front flailing twig arm
           r(2.5 + stride * 2.5, -3 + bob - stride * 2, 4.2, 1.3, '#78350f');
           ctx.restore();
           return;
         }
 
-        // Outfit palette per character
         let torsoCol = '#d62828';
         let accentCol = '#ffffff';
         let pantsCol = '#1e293b';
@@ -2755,29 +2853,18 @@
         if (ch.id === 'TBM')     { torsoCol = '#ea580c'; accentCol = '#e2e8f0'; pantsCol = '#c2410c'; }
         if (ch.id === 'Jan E')   { torsoCol = '#6b21a8'; accentCol = '#a855f7'; pantsCol = '#1e1b4b'; }
 
-        // Back flailing arm
         r(-4.5 + oppStride * 3.4, -3.5 + bob - oppStride * 2.2, 4.2, 1.8, torsoCol);
         r(-5.2 + oppStride * 3.8, -3.2 + bob - oppStride * 2.4, 1.6, 1.5, ch.skin);
-
-        // Back leg + exaggerated kicking boot
         r(-2.2 + oppStride * 3.6, 2.2 + bob, 2.5, 4.4, pantsCol);
         r(-2.6 + oppStride * 4.4, 5.8 + bob - Math.max(0, oppStride) * 1.4, 3.8, 2.1, '#3b2416');
-
-        // Torso (slightly hunched/clumsy)
         r(-3.5, -3.5 + bob, 7, 6.2, torsoCol);
         r(-3.5, -1.2 + bob, 7, 1.5, accentCol);
-
-        // Front leg + exaggerated kicking boot
         r(-0.5 + stride * 3.8, 2.2 + bob, 2.6, 4.4, pantsCol);
         r(-0.4 + stride * 4.6, 5.8 + bob - Math.max(0, stride) * 1.4, 4.0, 2.1, '#4a2c1a');
-
-        // Front flailing arm
         r(1.0 + stride * 3.2, -2.8 + bob - stride * 2.4, 4.4, 1.9, torsoCol);
         r(4.5 + stride * 3.6, -2.6 + bob - stride * 2.6, 1.6, 1.5, ch.skin);
 
-        // Head (bobbing awkwardly)
         r(-2.8, -9.2 + bob + headBob, 6.0, 5.6, ch.skin);
-        // Eye & facial features
         if (ch.id === 'Geir') {
           r(-1.2, -7.8 + bob + headBob, 4.6, 1.8, '#00f5d4');
         } else if (ch.id === 'Steffen') {
@@ -2789,7 +2876,6 @@
           r(-1.2, -5.2 + bob + headBob, 4.8, 2.4, '#3d2314');
         }
 
-        // Headgear
         if (ch.id === 'TBM') {
           r(-3.4, -11.4 + bob + headBob, 7.2, 2.6, '#facc15');
           r(-3.8, -9.4 + bob + headBob, 8.2, 1.0, '#eab308');
@@ -2797,7 +2883,6 @@
           r(-3.0, -10.8 + bob + headBob, 6.2, 1.8, ch.hair);
           r(-3.2, -9.2 + bob + headBob, 6.8, 1.2, '#e63946');
         } else {
-          // Santa hat
           r(-3.6, -12.0 + bob + headBob, 6.4, 2.6, '#d62828');
           r(-5.6, -11.2 + bob + headBob, 2.6, 2.0, '#d62828');
           r(-6.8, -10.6 + bob + headBob, 2.0, 2.0, '#ffffff');
@@ -2808,18 +2893,30 @@
       }
 
       /* =========================================================================
-         7. GAMEPLAY STATE, WORLD DECOR & LOOP
+         7. GAMEPLAY STATE, MICRO-PATTERNS, PICKUPS, HIT-STOP & LOOP
          ========================================================================= */
       const LEVEL1_DISTANCE = 330;
       const RACE_DISTANCE = 660;
       const FINAL_STRETCH_AT = 560;
+      const JUMP_BUFFER_DURATION = 0.11; // 110ms jump buffer
+
+      // Curated micro-pattern queue instead of pure randomness
+      const OBSTACLE_PATTERNS = [
+        [{ gap: 38, isDouble: false }],
+        [{ gap: 42, isDouble: false }, { gap: 28, isDouble: false, pickup: 'candy' }],
+        [{ gap: 44, isDouble: true }],
+        [{ gap: 42, isDouble: false }, { gap: 24, isDouble: true, pickup: 'glogg' }],
+        [{ gap: 40, isDouble: false, pickup: 'glogg' }, { gap: 30, isDouble: false }],
+        [{ gap: 46, isDouble: true }, { gap: 32, isDouble: false, pickup: 'candy' }]
+      ];
 
       let currentScreen = 'menu';
       let selectedChar = CHARACTERS[0];
       let lastResult = { charObj: CHARACTERS[0], time: 0, rank: 1, isNewHighScore: false };
 
       const game = {
-        phase: 'idle', // 'idle' | 'countdown' | 'running' | 'finished'
+        phase: 'idle', // 'idle' | 'countdown' | 'running' | 'paused' | 'finished'
+        prevPhaseBeforePause: 'running',
         level: 1,
         sunsetBlend: 0,
         countdownTimer: 0,
@@ -2829,6 +2926,11 @@
         speed: 0,
         lastStepBtn: null,
         stumbleTimer: 0,
+        hitStopTimer: 0,
+        shakeTimer: 0,
+        shakeIntensity: 0,
+        gloggBoostTimer: 0,
+        jumpBufferTimer: 0,
         finalStretchTriggered: false,
         finalBannerTimer: 0,
         windTimer: 0,
@@ -2839,15 +2941,30 @@
         flipAngle: 0,
         runCycle: 0,
         presents: [],
+        pickups: [],
+        patternQueue: [],
         nextPresentDist: 28,
         particles: [],
         popups: [],
         stars: [],
         pineTrees: [],
         cabins: [],
+        hudThrottleTimer: 0,
+        dpr: 1,
         w: 360,
         h: 420
       };
+
+      function getCharPhysics(ch) {
+        const sp = Math.max(0, Math.min(5, ch.speed || 0));
+        const st = Math.max(0, Math.min(5, ch.stamina || 0));
+        const pr = Math.max(0, Math.min(5, ch.promille || 0));
+        return {
+          topSpeed: 21.0 + sp * 0.6,          // 21.0 to 24.0
+          dragMult: 1.0 - st * 0.045,         // 1.00 to 0.775
+          stumbleRecoverMult: 1.0 - pr * 0.06 // 1.00 to 0.70 (faster recovery)
+        };
+      }
 
       function initWorldDecor() {
         game.stars = [];
@@ -2859,7 +2976,6 @@
             twinkle: i * 0.7
           });
         }
-        // 10 deterministic, glitch-free 3-tier pine trees
         game.pineTrees = [];
         for (let i = 0; i < 10; i++) {
           game.pineTrees.push({
@@ -2868,7 +2984,6 @@
             w: 30 + (i % 3) * 8
           });
         }
-        // Cozy background Nordic cabins
         game.cabins = [
           { x: 160, w: 68, h: 42 },
           { x: 640, w: 74, h: 46 }
@@ -2879,10 +2994,11 @@
         const cvs = document.getElementById('game-canvas');
         if (!cvs || !cvs.parentElement) return;
         const rect = cvs.parentElement.getBoundingClientRect();
+        game.dpr = Math.min(window.devicePixelRatio || 1, 2.5);
         game.w = Math.max(240, Math.floor(rect.width));
         game.h = Math.max(200, Math.floor(rect.height));
-        cvs.width = game.w;
-        cvs.height = game.h;
+        cvs.width = Math.floor(game.w * game.dpr);
+        cvs.height = Math.floor(game.h * game.dpr);
       }
 
       function setControlsLocked(locked) {
@@ -2890,6 +3006,21 @@
           const el = document.getElementById(id);
           if (el) el.classList.toggle('locked', locked);
         });
+      }
+
+      function updateCueHighlight() {
+        const btnA = document.getElementById('ctrl-a');
+        const btnB = document.getElementById('ctrl-b');
+        if (!btnA || !btnB) return;
+        const showCue = currentScreen === 'game' && game.phase === 'running' && game.distance < 55;
+        if (!showCue) {
+          btnA.classList.remove('cue-pulse');
+          btnB.classList.remove('cue-pulse');
+          return;
+        }
+        const nextBtn = game.lastStepBtn === 'A' ? 'B' : 'A';
+        btnA.classList.toggle('cue-pulse', nextBtn === 'A');
+        btnB.classList.toggle('cue-pulse', nextBtn === 'B');
       }
 
       function setOverlayMsg(big, sub) {
@@ -2904,11 +3035,37 @@
           (sub ? '<div class="overlay-sub">' + sub + '</div>' : '');
       }
 
+      function updateHudDOM() {
+        const pct = Math.min(1, Math.max(0, game.distance / RACE_DISTANCE));
+        document.getElementById('hud-dist-val').textContent =
+          Math.min(RACE_DISTANCE, Math.floor(game.distance)) + 'm / ' + RACE_DISTANCE + 'm';
+        document.getElementById('hud-score-val').textContent = game.elapsed.toFixed(3) + 's';
+        document.getElementById('hud-progress-fill').style.width = (pct * 100).toFixed(1) + '%';
+        document.getElementById('hud-runner-icon').style.left = (pct * 100).toFixed(1) + '%';
+      }
+
+      let exitConfirmTimer = null;
+      function resetExitConfirm() {
+        const exitBtn = document.getElementById('btn-game-exit');
+        if (exitBtn) {
+          exitBtn.classList.remove('confirming');
+          exitBtn.textContent = '←';
+        }
+        if (exitConfirmTimer) {
+          clearTimeout(exitConfirmTimer);
+          exitConfirmTimer = null;
+        }
+      }
+
       function startRace() {
+        clearManagedTimeouts();
+        resetExitConfirm();
+        document.getElementById('pause-overlay').classList.remove('open');
         showScreen('game');
         resizeGameCanvas();
 
         game.phase = 'countdown';
+        game.prevPhaseBeforePause = 'running';
         game.level = 1;
         game.sunsetBlend = 0;
         game.countdownTimer = 3.0;
@@ -2918,6 +3075,11 @@
         game.speed = 0;
         game.lastStepBtn = null;
         game.stumbleTimer = 0;
+        game.hitStopTimer = 0;
+        game.shakeTimer = 0;
+        game.shakeIntensity = 0;
+        game.gloggBoostTimer = 0;
+        game.jumpBufferTimer = 0;
         game.finalStretchTriggered = false;
         game.finalBannerTimer = 0;
         game.windTimer = 0;
@@ -2928,15 +3090,16 @@
         game.flipAngle = 0;
         game.runCycle = 0;
         game.presents = [];
+        game.pickups = [];
+        game.patternQueue = [];
         game.nextPresentDist = 26;
         game.particles = [];
         game.popups = [];
+        game.hudThrottleTimer = 0;
 
         document.getElementById('hud-char-name').textContent = selectedChar.name.toUpperCase() + ' • L1';
-        document.getElementById('hud-dist-val').textContent = '0m / ' + RACE_DISTANCE + 'm';
-        document.getElementById('hud-score-val').textContent = '0.000s';
-        document.getElementById('hud-progress-fill').style.width = '0%';
-        document.getElementById('hud-runner-icon').style.left = '0%';
+        updateHudDOM();
+        updateCueHighlight();
         document.getElementById('final-stretch-banner').classList.remove('show');
 
         audio.setTempoMult(1.0);
@@ -2949,7 +3112,7 @@
         const el = document.getElementById(id);
         if (!el) return;
         el.classList.add('misstep-flash');
-        setTimeout(() => el.classList.remove('misstep-flash'), 200);
+        setManagedTimeout(() => el.classList.remove('misstep-flash'), 200);
       }
 
       function spawnSnowPuff(x, y, count) {
@@ -2977,10 +3140,15 @@
         });
       }
 
-      function spawnPresent() {
+      function spawnFromPattern() {
+        if (game.patternQueue.length === 0) {
+          const pat = OBSTACLE_PATTERNS[Math.floor(Math.random() * OBSTACLE_PATTERNS.length)];
+          game.patternQueue = pat.slice();
+        }
+        const item = game.patternQueue.shift();
         const inFinal = game.distance >= FINAL_STRETCH_AT;
         const isLevel2 = game.level === 2 || game.distance >= LEVEL1_DISTANCE - 10;
-        const isDouble = Math.random() < (inFinal ? 0.42 : 0.28);
+        const isDouble = !!item.isDouble;
         const palettes = [
           { box: '#e63946', rib: '#ffd43b' },
           { box: '#2ecc71', rib: '#e63946' },
@@ -2991,8 +3159,7 @@
         const p2 = palettes[(palettes.indexOf(p1) + 1) % palettes.length];
         const groundY = game.h - 42;
 
-        // Double-stacked obstacles are 94px tall so single jump (~80px) cannot clear them
-        game.presents.push({
+        const obs = {
           type: isLevel2 ? 'snowball' : 'present',
           x: game.w + 36,
           y: groundY,
@@ -3006,38 +3173,55 @@
           rib2: p2.rib,
           extraSpeed: inFinal ? (95 + Math.random() * 45) : (isLevel2 ? (55 + Math.random() * 30) : (35 + Math.random() * 25)),
           hit: false
-        });
+        };
+        game.presents.push(obs);
+
+        // Optional pickup spawned along a forgiving jump arc ahead of obstacle
+        if (item.pickup) {
+          game.pickups.push({
+            type: item.pickup, // 'glogg' | 'candy'
+            x: game.w + 36 - 92,
+            y: groundY - (isDouble ? 82 : 54),
+            r: 16,
+            bobPhase: Math.random() * Math.PI * 2,
+            extraSpeed: obs.extraSpeed * 0.65,
+            collected: false
+          });
+        }
+
+        const gapScale = inFinal ? 0.82 : 1.0;
+        game.nextPresentDist = game.distance + Math.max(20, item.gap * gapScale);
       }
 
       function handleStepInput(which) {
         if (currentScreen !== 'game' || game.phase !== 'running') return;
-        // 1. No mid-air acceleration: jump timing matters
         if (game.runnerY > 0) return;
 
+        const phys = getCharPhysics(selectedChar);
+
         if (game.lastStepBtn === which) {
-          // 5. Harsher misstep penalty: tapping A-A or B-B causes a heavier trip
           game.speed = Math.max(1.5, game.speed * 0.52);
-          game.stumbleTimer = 0.42;
+          game.stumbleTimer = 0.42 * phys.stumbleRecoverMult;
           flashMisstepBtn(which === 'A' ? 'ctrl-a' : 'ctrl-b');
           audio.playMisstep();
           spawnPopup('TRIP! MISSTEP!', '#ff595e', -12);
+          updateCueHighlight();
           return;
         }
         game.lastStepBtn = which;
-        const boost = game.stumbleTimer > 0 ? 1.6 : 4.4;
-        game.speed = Math.min(22.5, game.speed + boost);
+        const cap = phys.topSpeed + (game.gloggBoostTimer > 0 ? 3.5 : 0);
+        const boost = (game.stumbleTimer > 0 ? 1.6 : 4.4) + (game.gloggBoostTimer > 0 ? 0.9 : 0);
+        game.speed = Math.min(cap, game.speed + boost);
         spawnSnowPuff(Math.round(game.w * 0.22), game.h - 42, 3);
+        updateCueHighlight();
       }
 
-      function handleJumpInput() {
-        if (currentScreen !== 'game' || game.phase !== 'running') return;
-        if (game.jumpsUsed >= 2) return;
-
+      function executeJump(isBuffered) {
         if (game.jumpsUsed === 0) {
           game.runnerVy = 425;
           game.jumpsUsed = 1;
           audio.playJump(false);
-          spawnSnowPuff(Math.round(game.w * 0.22), game.h - 42, 6);
+          spawnSnowPuff(Math.round(game.w * 0.22), game.h - 42, isBuffered ? 8 : 6);
         } else if (game.jumpsUsed === 1) {
           game.runnerVy = 405;
           game.jumpsUsed = 2;
@@ -3048,7 +3232,37 @@
         }
       }
 
+      function handleJumpInput() {
+        if (currentScreen !== 'game' || game.phase !== 'running') return;
+        if (game.jumpsUsed >= 2) {
+          // Buffer the jump for 110ms so it fires immediately upon landing
+          game.jumpBufferTimer = JUMP_BUFFER_DURATION;
+          return;
+        }
+        executeJump(false);
+      }
+
+      function pauseGameForVisibility() {
+        if (currentScreen === 'game' && (game.phase === 'running' || game.phase === 'countdown')) {
+          game.prevPhaseBeforePause = game.phase;
+          game.phase = 'paused';
+          document.getElementById('pause-overlay').classList.add('open');
+          updateCueHighlight();
+        }
+      }
+
+      function resumeGameFromPause() {
+        if (game.phase === 'paused') {
+          game.phase = game.prevPhaseBeforePause || 'running';
+          lastFrameTime = 0;
+          document.getElementById('pause-overlay').classList.remove('open');
+          updateCueHighlight();
+        }
+      }
+
       function updateGameplay(dt) {
+        if (game.phase === 'paused') return;
+
         if (game.phase === 'countdown') {
           game.countdownTimer -= dt;
           const nextStep = Math.ceil(game.countdownTimer);
@@ -3062,7 +3276,8 @@
             setControlsLocked(false);
             setOverlayMsg('GO!', '');
             audio.playCountdown(true);
-            setTimeout(() => {
+            updateCueHighlight();
+            setManagedTimeout(() => {
               if (game.phase === 'running') setOverlayMsg('', '');
             }, 550);
           }
@@ -3071,12 +3286,32 @@
 
         if (game.phase !== 'running') return;
 
+        // Brief hit-stop freeze on crashes
+        if (game.shakeTimer > 0) {
+          game.shakeTimer = Math.max(0, game.shakeTimer - dt);
+        }
+        if (game.hitStopTimer > 0) {
+          game.hitStopTimer = Math.max(0, game.hitStopTimer - dt);
+          return;
+        }
+
+        const phys = getCharPhysics(selectedChar);
         game.elapsed += dt;
 
-        // 4. Random 2-3s Winter Headwind Gusts
+        // Gløgg speed/warmth boost timer
+        if (game.gloggBoostTimer > 0) {
+          game.gloggBoostTimer = Math.max(0, game.gloggBoostTimer - dt);
+        }
+
+        // 110ms jump buffer countdown
+        if (game.jumpBufferTimer > 0) {
+          game.jumpBufferTimer = Math.max(0, game.jumpBufferTimer - dt);
+        }
+
+        // Random 2-3s Winter Headwind Gusts (blocked while Gløgg warmth is active)
         if (game.windTimer > 0) {
           game.windTimer = Math.max(0, game.windTimer - dt);
-        } else if (game.distance > 25 && game.distance < RACE_DISTANCE - 28) {
+        } else if (game.gloggBoostTimer <= 0 && game.distance > 25 && game.distance < RACE_DISTANCE - 28) {
           game.windCooldown -= dt;
           if (game.windCooldown <= 0) {
             game.windTimer = 2.2 + Math.random() * 1.0;
@@ -3086,23 +3321,24 @@
           }
         }
 
-        // 1 & 4. Friction, air drag & headwind resistance
+        // Stat-driven drag & headwind resistance
         const inWind = game.windTimer > 0;
         let drag;
         if (game.runnerY > 0) {
-          // Mid-air drag (stronger during headwind gusts)
-          drag = inWind ? 6.2 : 3.2;
+          drag = (inWind ? 6.2 : 3.2) * phys.dragMult;
         } else {
-          drag = game.stumbleTimer > 0 ? 13.5 : 5.4;
-          if (inWind) drag += 3.4;
+          drag = (game.stumbleTimer > 0 ? 13.5 : 5.4) * phys.dragMult;
+          if (inWind) drag += 3.4 * phys.dragMult;
         }
+        if (game.gloggBoostTimer > 0) drag *= 0.6;
+
         game.speed = Math.max(0, game.speed - drag * dt);
         if (game.stumbleTimer > 0) game.stumbleTimer = Math.max(0, game.stumbleTimer - dt);
 
         game.distance += game.speed * dt;
         game.runCycle += (game.speed * 1.15 + 1.5) * dt;
 
-        // Jump physics
+        // Jump physics + immediate buffered jump firing on landing
         if (game.runnerY > 0 || game.runnerVy > 0) {
           game.runnerY += game.runnerVy * dt;
           game.runnerVy -= 1150 * dt;
@@ -3115,10 +3351,14 @@
             game.runnerVy = 0;
             game.jumpsUsed = 0;
             game.flipAngle = 0;
+            if (game.jumpBufferTimer > 0) {
+              game.jumpBufferTimer = 0;
+              executeJump(true);
+            }
           }
         }
 
-        // Final 100m surge (tempo speeds up by 1.25x)
+        // Level 2 transition at 330m
         if (game.level === 1 && game.distance >= LEVEL1_DISTANCE) {
           game.level = 2;
           document.getElementById('hud-char-name').textContent = selectedChar.name.toUpperCase() + ' • L2';
@@ -3129,6 +3369,7 @@
           game.sunsetBlend = Math.min(1, game.sunsetBlend + dt * 0.85);
         }
 
+        // Final 100m surge
         if (!game.finalStretchTriggered && game.distance >= FINAL_STRETCH_AT) {
           game.finalStretchTriggered = true;
           game.finalBannerTimer = 2.6;
@@ -3142,20 +3383,52 @@
           }
         }
 
-        // Spawn presents (Level 1) or snowballs (Level 2)
+        // Spawn obstacles via micro-patterns
         if (game.distance >= game.nextPresentDist && game.distance < RACE_DISTANCE - 18) {
-          spawnPresent();
-          const inFinal = game.distance >= FINAL_STRETCH_AT;
-          game.nextPresentDist = game.distance + (inFinal ? (28 + Math.random() * 16) : (34 + Math.random() * 20));
+          spawnFromPattern();
         }
 
-        // Move obstacles & check collisions
         const runnerX = Math.round(game.w * 0.22);
         const groundY = game.h - 42;
-        const rLeft = runnerX - 11;
-        const rRight = runnerX + 11;
+        const rLeft = runnerX - 10;
+        const rRight = runnerX + 10;
         const rBottom = groundY - game.runnerY;
+        const rCenterY = rBottom - 28;
 
+        // Collectibles (Gløgg & Candy Cane)
+        for (let i = game.pickups.length - 1; i >= 0; i--) {
+          const pk = game.pickups[i];
+          const pxPerSec = game.speed * 18 + pk.extraSpeed;
+          pk.x -= pxPerSec * dt;
+          pk.bobPhase += dt * 5;
+
+          if (!pk.collected) {
+            const pkY = pk.y + Math.sin(pk.bobPhase) * 5;
+            const dx = runnerX - pk.x;
+            const dy = rCenterY - pkY;
+            if (dx * dx + dy * dy <= (pk.r + 20) * (pk.r + 20)) {
+              pk.collected = true;
+              if (pk.type === 'glogg') {
+                game.gloggBoostTimer = 3.0;
+                game.windTimer = 0; // Clears any active headwind!
+                game.speed = Math.min(phys.topSpeed + 3.5, game.speed + 3.2);
+                audio.playPickup(true);
+                spawnPopup('☕ GLØGG BOOST!', '#ffd43b', -28);
+                spawnSnowPuff(pk.x, pkY, 10);
+              } else {
+                game.elapsed = Math.max(0.001, game.elapsed - 0.35);
+                audio.playPickup(false);
+                spawnPopup('🍬 -0.35s!', '#4ce08a', -26);
+                spawnSnowPuff(pk.x, pkY, 8);
+              }
+            }
+          }
+          if (pk.collected || pk.x < -50) {
+            game.pickups.splice(i, 1);
+          }
+        }
+
+        // Move obstacles & forgiving collision checks
         for (let i = game.presents.length - 1; i >= 0; i--) {
           const p = game.presents[i];
           const pxPerSec = game.speed * 18 + p.extraSpeed;
@@ -3165,20 +3438,48 @@
           }
 
           if (!p.hit) {
-            const pLeft = p.x + 2;
-            const pRight = p.x + p.w - 2;
-            const pTop = p.y - p.h + 4;
-            if (rRight > pLeft && rLeft < pRight && rBottom > pTop) {
+            let collided = false;
+            if (p.type === 'snowball') {
+              // Forgiving circular hitbox for rolling snowballs
+              const cx = p.x + p.w / 2;
+              const circles = p.isDouble
+                ? [{ x: cx, y: p.y - 24, r: 19 }, { x: cx, y: p.y - 70, r: 17 }]
+                : [{ x: cx, y: p.y - 18, r: 14 }];
+              for (let c = 0; c < circles.length; c++) {
+                const cc = circles[c];
+                const closestX = Math.max(rLeft, Math.min(cc.x, rRight));
+                const closestY = Math.max(rBottom - 44, Math.min(cc.y, rBottom));
+                const dx = cc.x - closestX;
+                const dy = cc.y - closestY;
+                if (dx * dx + dy * dy < cc.r * cc.r) {
+                  collided = true;
+                  break;
+                }
+              }
+            } else {
+              // Slightly tighter AABB hitbox for presents
+              const pLeft = p.x + 5;
+              const pRight = p.x + p.w - 5;
+              const pTop = p.y - p.h + 7;
+              if (rRight > pLeft && rLeft < pRight && rBottom > pTop) {
+                collided = true;
+              }
+            }
+
+            if (collided) {
               p.hit = true;
-              // 5. Harsher present-hit penalties (double stacks knock you down harder)
+              game.hitStopTimer = 0.055; // Brief ~55ms hit-stop freeze
+              game.shakeTimer = 0.22;
+              game.shakeIntensity = p.isDouble ? 8 : 5;
+
               if (p.isDouble) {
                 game.speed = Math.max(0.5, game.speed * 0.16);
-                game.stumbleTimer = 0.56;
+                game.stumbleTimer = 0.56 * phys.stumbleRecoverMult;
                 spawnPopup('BIG CRASH!', '#ff595e', -22);
                 spawnSnowPuff(p.x + p.w / 2, p.y - p.h / 2, 14);
               } else {
                 game.speed = Math.max(1.2, game.speed * 0.36);
-                game.stumbleTimer = 0.38;
+                game.stumbleTimer = 0.38 * phys.stumbleRecoverMult;
                 spawnPopup('OOOHR-HO!', '#ff595e', -18);
                 spawnSnowPuff(p.x + p.w / 2, p.y - p.h / 2, 10);
               }
@@ -3209,18 +3510,29 @@
           if (pop.life <= 0) game.popups.splice(i, 1);
         }
 
-        // Update HUD
-        const pct = Math.min(1, Math.max(0, game.distance / RACE_DISTANCE));
-        document.getElementById('hud-dist-val').textContent =
-          Math.min(RACE_DISTANCE, Math.floor(game.distance)) + 'm / ' + RACE_DISTANCE + 'm';
-        document.getElementById('hud-score-val').textContent = game.elapsed.toFixed(3) + 's';
-        document.getElementById('hud-progress-fill').style.width = (pct * 100).toFixed(1) + '%';
-        document.getElementById('hud-runner-icon').style.left = (pct * 100).toFixed(1) + '%';
+        // Diegetic A ↔ B cue updates
+        if (game.distance < 56) {
+          updateCueHighlight();
+        } else {
+          const btnA = document.getElementById('ctrl-a');
+          const btnB = document.getElementById('ctrl-b');
+          if (btnA && btnA.classList.contains('cue-pulse')) btnA.classList.remove('cue-pulse');
+          if (btnB && btnB.classList.contains('cue-pulse')) btnB.classList.remove('cue-pulse');
+        }
+
+        // Throttled HUD DOM updates (~20 Hz / every 50ms)
+        game.hudThrottleTimer += dt;
+        if (game.hudThrottleTimer >= 0.05) {
+          game.hudThrottleTimer = 0;
+          updateHudDOM();
+        }
 
         // Finish check at 660m
         if (game.distance >= RACE_DISTANCE) {
           game.phase = 'finished';
           game.distance = RACE_DISTANCE;
+          updateHudDOM();
+          updateCueHighlight();
           setControlsLocked(true);
           audio.setTempoMult(1.0);
           document.getElementById('final-stretch-banner').classList.remove('show');
@@ -3243,9 +3555,19 @@
         const W = game.w;
         const H = game.h;
         const groundY = H - 42;
+
+        // HiDPI canvas transform every frame so it stays sharp and never zooms in
+        ctx.setTransform(game.dpr, 0, 0, game.dpr, 0, 0);
         ctx.imageSmoothingEnabled = false;
 
-        // 1. Starry Night Sky (Level 1) transitioning smoothly to Sunset Sky (Level 2)
+        // Screen shake on obstacle crash
+        if (game.shakeTimer > 0) {
+          const sx = (Math.random() - 0.5) * 2 * game.shakeIntensity * (game.shakeTimer / 0.22);
+          const sy = (Math.random() - 0.5) * 2 * game.shakeIntensity * (game.shakeTimer / 0.22);
+          ctx.translate(sx, sy);
+        }
+
+        // 1. Sky
         const skyGrad = ctx.createLinearGradient(0, 0, 0, groundY);
         skyGrad.addColorStop(0, '#070d24');
         skyGrad.addColorStop(0.6, '#132252');
@@ -3264,7 +3586,6 @@
           ctx.fillStyle = sunGrad;
           ctx.fillRect(0, 0, W, groundY);
 
-          // Glowing retro pixel sunset sun on the horizon
           const sunX = Math.floor(W * 0.72);
           const sunY = groundY - 46;
           ctx.fillStyle = 'rgba(254, 240, 138, 0.28)';
@@ -3278,7 +3599,7 @@
           ctx.restore();
         }
 
-        // Stars & Moon (fade out as Level 2 sunset arrives)
+        // Stars & Moon
         if (game.sunsetBlend < 0.98) {
           ctx.save();
           ctx.globalAlpha = 1 - game.sunsetBlend;
@@ -3289,105 +3610,62 @@
             ctx.fillRect(Math.floor((st.x / 440) * W), Math.floor(st.y), st.sz, st.sz);
           }
 
-          // Pixel Moon
           const moonX = W - 62;
           const moonY = 54;
           const moonR = 28;
-
-          // Soft outer glow halo
           ctx.fillStyle = 'rgba(254, 240, 138, 0.14)';
-          ctx.beginPath();
-          ctx.arc(moonX, moonY, moonR + 12, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.beginPath(); ctx.arc(moonX, moonY, moonR + 12, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = 'rgba(254, 240, 138, 0.22)';
-          ctx.beginPath();
-          ctx.arc(moonX, moonY, moonR + 5, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Bold cartoon outline & warm yellow body
+          ctx.beginPath(); ctx.arc(moonX, moonY, moonR + 5, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = '#0b1026';
-          ctx.beginPath();
-          ctx.arc(moonX, moonY, moonR + 3, 0, Math.PI * 2);
-          ctx.fill();
-
+          ctx.beginPath(); ctx.arc(moonX, moonY, moonR + 3, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = '#fef08a';
-          ctx.beginPath();
-          ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.beginPath(); ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2); ctx.fill();
 
-          // Golden lower-right shading crescent (clipped inside moon)
           ctx.save();
-          ctx.beginPath();
-          ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
-          ctx.clip();
-
+          ctx.beginPath(); ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2); ctx.clip();
           ctx.fillStyle = '#facc15';
-          ctx.beginPath();
-          ctx.arc(moonX + 7, moonY + 7, moonR, 0, Math.PI * 2);
-          ctx.fill();
-
+          ctx.beginPath(); ctx.arc(moonX + 7, moonY + 7, moonR, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = '#fef08a';
-          ctx.beginPath();
-          ctx.arc(moonX - 4, moonY - 4, moonR - 2, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Bright cartoon highlight on top-left
+          ctx.beginPath(); ctx.arc(moonX - 4, moonY - 4, moonR - 2, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = '#ffffff';
-          ctx.beginPath();
-          ctx.ellipse(moonX - 11, moonY - 12, 8, 4, -0.65, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Cartoony craters
+          ctx.beginPath(); ctx.ellipse(moonX - 11, moonY - 12, 8, 4, -0.65, 0, Math.PI * 2); ctx.fill();
           const craters = [
-            { dx: -14, dy: 4, r: 5 },
-            { dx: 13, dy: -11, r: 4.5 },
-            { dx: 14, dy: 9, r: 3.5 },
-            { dx: -5, dy: 16, r: 3 }
+            { dx: -14, dy: 4, r: 5 }, { dx: 13, dy: -11, r: 4.5 },
+            { dx: 14, dy: 9, r: 3.5 }, { dx: -5, dy: 16, r: 3 }
           ];
           for (let c = 0; c < craters.length; c++) {
             const cr = craters[c];
             ctx.fillStyle = '#eab308';
-            ctx.beginPath();
-            ctx.arc(moonX + cr.dx, moonY + cr.dy, cr.r, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.beginPath(); ctx.arc(moonX + cr.dx, moonY + cr.dy, cr.r, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = '#fde047';
-            ctx.beginPath();
-            ctx.arc(moonX + cr.dx + 1, moonY + cr.dy + 1, Math.max(1, cr.r - 1.5), 0, Math.PI * 2);
-            ctx.fill();
+            ctx.beginPath(); ctx.arc(moonX + cr.dx + 1, moonY + cr.dy + 1, Math.max(1, cr.r - 1.5), 0, Math.PI * 2); ctx.fill();
           }
           ctx.restore();
 
-          // Cheerful cartoony face (eyes, rosy cheeks & smile)
           ctx.fillStyle = '#1e293b';
           ctx.beginPath();
           ctx.arc(moonX - 8, moonY - 2, 3, 0, Math.PI * 2);
           ctx.arc(moonX + 6, moonY - 2, 3, 0, Math.PI * 2);
           ctx.fill();
-
-          // Eye sparkles
           ctx.fillStyle = '#ffffff';
           ctx.fillRect(moonX - 9, moonY - 4, 2, 2);
           ctx.fillRect(moonX + 5, moonY - 4, 2, 2);
-
-          // Rosy cheeks
           ctx.fillStyle = 'rgba(255, 117, 143, 0.55)';
           ctx.beginPath();
           ctx.ellipse(moonX - 13, moonY + 4, 4, 2.2, 0, 0, Math.PI * 2);
           ctx.ellipse(moonX + 11, moonY + 4, 4, 2.2, 0, 0, Math.PI * 2);
           ctx.fill();
-
-          // Smile
           ctx.strokeStyle = '#1e293b';
           ctx.lineWidth = 2.2;
           ctx.lineCap = 'round';
           ctx.beginPath();
           ctx.arc(moonX - 1, moonY + 3, 6, 0.15 * Math.PI, 0.85 * Math.PI);
           ctx.stroke();
-
           ctx.restore();
         }
 
-        // 2. Distant Snow-Capped Mountains (slow parallax)
+        // 2. Mountains
         const mShift = (game.distance * 2.4) % 240;
         const mtnBodyCol = game.sunsetBlend > 0.5 ? '#3b1d4a' : '#1b2d5e';
         const mtnSnowCol = game.sunsetBlend > 0.5 ? '#fed7aa' : '#dbeafe';
@@ -3401,8 +3679,6 @@
           ctx.lineTo(mx + 140, groundY);
           ctx.closePath();
           ctx.fill();
-
-          // Snow cap
           ctx.fillStyle = mtnSnowCol;
           ctx.beginPath();
           ctx.moveTo(mx + 38, groundY - mh + 20);
@@ -3415,15 +3691,13 @@
           ctx.fill();
         }
 
-        // 3. Background Cozy Wooden Cabins (mid-slow parallax, behind pine trees)
+        // 3. Cabins
         const cabinWrap = 960;
         for (let i = 0; i < game.cabins.length; i++) {
           const cb = game.cabins[i];
-          let cx = Math.floor(((cb.x - game.distance * 4.5) % cabinWrap + cabinWrap) % cabinWrap) - 100;
+          const cx = Math.floor(((cb.x - game.distance * 4.5) % cabinWrap + cabinWrap) % cabinWrap) - 100;
           if (cx > W + 90) continue;
           const cy = groundY - cb.h;
-
-          // Chimney + rising pixel smoke
           ctx.fillStyle = '#475569';
           ctx.fillRect(cx + cb.w - 18, cy - 16, 10, 18);
           for (let s = 0; s < 3; s++) {
@@ -3434,23 +3708,16 @@
             ctx.fillStyle = 'rgba(226, 232, 240,' + (0.65 - smokePhase * 0.55).toFixed(2) + ')';
             ctx.fillRect(sx, sy, sz, sz);
           }
-
-          // Cabin logs
           ctx.fillStyle = '#5c3a21';
           ctx.fillRect(cx, cy, cb.w, cb.h);
           ctx.fillStyle = '#432818';
-          for (let ly = cy + 6; ly < groundY; ly += 7) {
-            ctx.fillRect(cx, ly, cb.w, 2);
-          }
-
-          // Snow-covered pitched roof
+          for (let ly = cy + 6; ly < groundY; ly += 7) ctx.fillRect(cx, ly, cb.w, 2);
           ctx.fillStyle = '#334155';
           ctx.beginPath();
           ctx.moveTo(cx - 8, cy + 2);
           ctx.lineTo(cx + cb.w / 2, cy - 18);
           ctx.lineTo(cx + cb.w + 8, cy + 2);
-          ctx.closePath();
-          ctx.fill();
+          ctx.closePath(); ctx.fill();
           ctx.fillStyle = '#f8fafc';
           ctx.beginPath();
           ctx.moveTo(cx - 8, cy + 2);
@@ -3459,10 +3726,7 @@
           ctx.lineTo(cx + cb.w + 2, cy + 5);
           ctx.lineTo(cx + cb.w / 2, cy - 11);
           ctx.lineTo(cx - 2, cy + 5);
-          ctx.closePath();
-          ctx.fill();
-
-          // Glowing warm amber window + wooden door
+          ctx.closePath(); ctx.fill();
           ctx.fillStyle = '#fbbf24';
           ctx.fillRect(cx + 12, cy + 12, 16, 14);
           ctx.fillStyle = '#78350f';
@@ -3472,7 +3736,7 @@
           ctx.fillRect(cx + cb.w - 24, cy + 16, 14, cb.h - 16);
         }
 
-        // 4. Deterministic 3-Tier Pine Trees (single crisp snow cap per tree)
+        // 4. Pine Trees
         const treeWrap = 950;
         for (let i = 0; i < game.pineTrees.length; i++) {
           const tr = game.pineTrees[i];
@@ -3480,47 +3744,19 @@
           if (tx < -50 || tx > W + 50) continue;
           const tw = tr.w;
           const th = tr.h;
-
-          // Trunk
           ctx.fillStyle = '#4a2c1a';
           ctx.fillRect(tx - 3, groundY - 8, 6, 8);
-
-          // 3 foliage tiers
           ctx.fillStyle = '#14532d';
-          ctx.beginPath();
-          ctx.moveTo(tx - tw * 0.55, groundY - 8);
-          ctx.lineTo(tx, groundY - th * 0.55);
-          ctx.lineTo(tx + tw * 0.55, groundY - 8);
-          ctx.closePath();
-          ctx.fill();
-
+          ctx.beginPath(); ctx.moveTo(tx - tw * 0.55, groundY - 8); ctx.lineTo(tx, groundY - th * 0.55); ctx.lineTo(tx + tw * 0.55, groundY - 8); ctx.closePath(); ctx.fill();
           ctx.fillStyle = '#166534';
-          ctx.beginPath();
-          ctx.moveTo(tx - tw * 0.45, groundY - th * 0.35);
-          ctx.lineTo(tx, groundY - th * 0.8);
-          ctx.lineTo(tx + tw * 0.45, groundY - th * 0.35);
-          ctx.closePath();
-          ctx.fill();
-
+          ctx.beginPath(); ctx.moveTo(tx - tw * 0.45, groundY - th * 0.35); ctx.lineTo(tx, groundY - th * 0.8); ctx.lineTo(tx + tw * 0.45, groundY - th * 0.35); ctx.closePath(); ctx.fill();
           ctx.fillStyle = '#15803d';
-          ctx.beginPath();
-          ctx.moveTo(tx - tw * 0.34, groundY - th * 0.62);
-          ctx.lineTo(tx, groundY - th);
-          ctx.lineTo(tx + tw * 0.34, groundY - th * 0.62);
-          ctx.closePath();
-          ctx.fill();
-
-          // Single aligned snow cap at apex
+          ctx.beginPath(); ctx.moveTo(tx - tw * 0.34, groundY - th * 0.62); ctx.lineTo(tx, groundY - th); ctx.lineTo(tx + tw * 0.34, groundY - th * 0.62); ctx.closePath(); ctx.fill();
           ctx.fillStyle = '#f8fafc';
-          ctx.beginPath();
-          ctx.moveTo(tx - Math.floor(tw * 0.16), groundY - Math.floor(th * 0.82));
-          ctx.lineTo(tx, groundY - th);
-          ctx.lineTo(tx + Math.floor(tw * 0.16), groundY - Math.floor(th * 0.82));
-          ctx.closePath();
-          ctx.fill();
+          ctx.beginPath(); ctx.moveTo(tx - Math.floor(tw * 0.16), groundY - Math.floor(th * 0.82)); ctx.lineTo(tx, groundY - th); ctx.lineTo(tx + Math.floor(tw * 0.16), groundY - Math.floor(th * 0.82)); ctx.closePath(); ctx.fill();
         }
 
-        // 5. Snowy Ground Track
+        // 5. Snowy Ground
         ctx.fillStyle = '#e2e8f0';
         ctx.fillRect(0, groundY, W, H - groundY);
         ctx.fillStyle = '#ffffff';
@@ -3532,14 +3768,13 @@
           ctx.fillRect(0, groundY, W, H - groundY);
         }
 
-        // Moving snow-track dashes
         const dashOffset = Math.floor((game.distance * 18) % 48);
         ctx.fillStyle = '#cbd5e1';
         for (let x = -dashOffset; x < W + 48; x += 48) {
           ctx.fillRect(x, groundY + 18, 20, 4);
         }
 
-        // Level 2 Arch at 330m (where the finish line used to be)
+        // Level 2 Arch
         const distToL2 = LEVEL1_DISTANCE - game.distance;
         if (distToL2 < 24 && distToL2 > -10) {
           const runnerX = Math.round(W * 0.22);
@@ -3559,7 +3794,7 @@
           ctx.fillText('LEVEL 2!', archX + 6, groundY - 99);
         }
 
-        // Candy-cane FINISH! Arch when approaching 660m
+        // Finish Arch
         const distLeft = RACE_DISTANCE - game.distance;
         if (distLeft < 24) {
           const runnerX = Math.round(W * 0.22);
@@ -3579,20 +3814,54 @@
           ctx.fillText('FINISH!', archX + 6, groundY - 99);
         }
 
-        // 6. Obstacles: Presents (Level 1) & Rolling Snowballs (Level 2)
+        // 5B. Collectible Pickups (Gløgg Mug & Candy Cane)
+        for (let i = 0; i < game.pickups.length; i++) {
+          const pk = game.pickups[i];
+          const px = Math.round(pk.x);
+          const py = Math.round(pk.y + Math.sin(pk.bobPhase) * 5);
+
+          ctx.fillStyle = pk.type === 'glogg' ? 'rgba(255, 212, 59, 0.26)' : 'rgba(76, 224, 138, 0.24)';
+          ctx.beginPath();
+          ctx.arc(px, py, 16, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (pk.type === 'glogg') {
+            // Steaming red/gold Gløgg mug
+            ctx.fillStyle = '#b91c1c';
+            ctx.fillRect(px - 8, py - 5, 16, 15);
+            ctx.fillStyle = '#ffd43b';
+            ctx.fillRect(px - 8, py - 7, 16, 3);
+            ctx.fillRect(px - 8, py + 8, 16, 2);
+            ctx.fillRect(px + 8, py - 2, 4, 9);
+            // Steam wisps
+            const sOff = Math.sin(t * 7 + i) * 2;
+            ctx.fillStyle = 'rgba(255,255,255,0.8)';
+            ctx.fillRect(px - 4 + sOff, py - 13, 2, 4);
+            ctx.fillRect(px + 2 - sOff, py - 15, 2, 5);
+          } else {
+            // Striped Candy Cane
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(px - 3, py - 10, 6, 20);
+            ctx.fillRect(px - 3, py - 12, 11, 5);
+            ctx.fillRect(px + 4, py - 10, 4, 6);
+            ctx.fillStyle = '#e63946';
+            ctx.fillRect(px - 3, py - 6, 6, 3);
+            ctx.fillRect(px - 3, py + 1, 6, 3);
+            ctx.fillRect(px - 3, py + 7, 6, 3);
+            ctx.fillRect(px + 1, py - 12, 4, 5);
+          }
+        }
+
+        // 6. Obstacles
         const drawSnowball = (cx, cy, rad, angle) => {
           const r = Math.round(rad);
-          // Pixel-art round snowball
           ctx.fillStyle = '#bae6fd';
           ctx.fillRect(cx - r, cy - r + 4, r * 2, r * 2 - 8);
           ctx.fillRect(cx - r + 4, cy - r, r * 2 - 8, r * 2);
-          // Bright white core
           ctx.fillStyle = '#ffffff';
           ctx.fillRect(cx - r + 3, cy - r + 2, r * 2 - 6, r * 2 - 7);
-          // Bottom icy shadow crescent
           ctx.fillStyle = '#7dd3fc';
           ctx.fillRect(cx - r + 4, cy + r - 6, r * 2 - 8, 4);
-          // Rotating snow speckles to show rolling motion
           ctx.fillStyle = '#64748b';
           for (let k = 0; k < 3; k++) {
             const a = angle + k * 2.09;
@@ -3609,7 +3878,6 @@
           if (p.type === 'snowball') {
             const cx = Math.round(px + p.w / 2);
             if (p.isDouble) {
-              // Tall double-stacked snowballs (requires double jump)
               drawSnowball(cx, py - 24, 24, p.rollAngle);
               drawSnowball(cx, py - 70, 22, -p.rollAngle * 1.15);
             } else {
@@ -3617,13 +3885,11 @@
             }
           } else if (p.isDouble) {
             const halfH = Math.floor(p.h / 2);
-            // Bottom box
             ctx.fillStyle = p.box1;
             ctx.fillRect(px, py - halfH, p.w, halfH);
             ctx.fillStyle = p.rib1;
             ctx.fillRect(px + Math.floor(p.w / 2) - 3, py - halfH, 6, halfH);
             ctx.fillRect(px, py - Math.floor(halfH / 2) - 3, p.w, 6);
-            // Top box (slightly inset)
             const topW = p.w - 4;
             const topX = px + 2;
             ctx.fillStyle = p.box2;
@@ -3631,7 +3897,6 @@
             ctx.fillStyle = p.rib2;
             ctx.fillRect(topX + Math.floor(topW / 2) - 3, py - p.h, 6, halfH);
             ctx.fillRect(topX, py - halfH - Math.floor(halfH / 2) - 3, topW, 6);
-            // Bow on top
             ctx.fillRect(topX + Math.floor(topW / 2) - 8, py - p.h - 5, 6, 5);
             ctx.fillRect(topX + Math.floor(topW / 2) + 2, py - p.h - 5, 6, 5);
           } else {
@@ -3640,7 +3905,6 @@
             ctx.fillStyle = p.rib1;
             ctx.fillRect(px + Math.floor(p.w / 2) - 3, py - p.h, 6, p.h);
             ctx.fillRect(px, py - Math.floor(p.h / 2) - 3, p.w, 6);
-            // Bow
             ctx.fillRect(px + Math.floor(p.w / 2) - 7, py - p.h - 5, 5, 5);
             ctx.fillRect(px + Math.floor(p.w / 2) + 2, py - p.h - 5, 5, 5);
           }
@@ -3665,7 +3929,8 @@
           game.runCycle,
           game.runnerY > 0,
           game.flipAngle,
-          game.stumbleTimer
+          game.stumbleTimer,
+          game.gloggBoostTimer
         );
 
         // 8. Snow Puff Particles
@@ -3675,8 +3940,18 @@
           ctx.fillRect(Math.round(pt.x), Math.round(pt.y), pt.sz, pt.sz);
         }
 
-        // 8B. Winter Headwind Gust Visuals (diagonal blizzard streaks + HUD pill)
-        if (game.windTimer > 0) {
+        // 8B. Active Boost / Headwind Pills
+        if (game.gloggBoostTimer > 0) {
+          ctx.fillStyle = 'rgba(69, 26, 3, 0.86)';
+          ctx.fillRect(Math.round(W / 2 - 74), 10, 148, 20);
+          ctx.strokeStyle = '#ffd43b';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(Math.round(W / 2 - 74), 10, 148, 20);
+          ctx.fillStyle = '#ffd43b';
+          ctx.font = 'bold 10px Courier New, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('☕ GLØGG ' + game.gloggBoostTimer.toFixed(1) + 's', Math.round(W / 2), 23);
+        } else if (game.windTimer > 0) {
           ctx.save();
           ctx.strokeStyle = 'rgba(202, 240, 248, 0.58)';
           ctx.lineWidth = 2;
@@ -3716,7 +3991,7 @@
       }
 
       /* =========================================================================
-         7. UI SCREENS, CHARACTER GRID, RESULT & SCREENSHOT MODE
+         8. UI SCREENS, CHARACTER GRID, RESULT & SCREENSHOT MODE
          ========================================================================= */
       function showScreen(name) {
         currentScreen = name;
@@ -3733,10 +4008,12 @@
           if (el) el.classList.toggle('active', k === name);
         });
         if (name === 'highscore') {
+          resetClearConfirm();
           renderHighScoreList();
         }
         if (name !== 'game') {
           audio.setTempoMult(1.0);
+          updateCueHighlight();
         }
       }
 
@@ -3809,6 +4086,19 @@
         const best = scores[0] || { name: '-', time: 0 };
         document.getElementById('res-best').textContent = best.name + ' ' + best.time.toFixed(3) + 's';
         showScreen('result');
+      }
+
+      let clearConfirmTimer = null;
+      function resetClearConfirm() {
+        const btn = document.getElementById('btn-hs-clear');
+        if (btn) {
+          btn.classList.remove('confirming');
+          btn.textContent = 'CLEAR';
+        }
+        if (clearConfirmTimer) {
+          clearTimeout(clearConfirmTimer);
+          clearConfirmTimer = null;
+        }
       }
 
       // ---- SCREENSHOT MODE ----
@@ -3896,7 +4186,7 @@
       }
 
       /* =========================================================================
-         8. AMBIENT SNOW & MAIN ANIMATION LOOP
+         9. AMBIENT SNOW & MAIN ANIMATION LOOP
          ========================================================================= */
       const snowFlakes = [];
       let bgSnowCanvas = null;
@@ -4039,7 +4329,6 @@
       }
 
       function bindEvents() {
-        // Sound cycle button
         const muteBtn = document.getElementById('mute-btn');
         muteBtn.addEventListener('click', () => {
           const res = audio.cycleMode();
@@ -4048,7 +4337,6 @@
           showMusicToast(res.toast, res.muted);
         });
 
-        // Navigation buttons
         document.getElementById('btn-menu-start').addEventListener('click', () => {
           requestMobileFullscreen();
           audio.playClick();
@@ -4074,13 +4362,51 @@
           audio.playClick();
           showScreen('menu');
         });
+        document.getElementById('btn-hs-poster').addEventListener('click', () => {
+          audio.playClick();
+          openScreenshotMode(false);
+        });
+        document.getElementById('btn-hs-clear').addEventListener('click', () => {
+          audio.playClick();
+          const btn = document.getElementById('btn-hs-clear');
+          if (!btn.classList.contains('confirming')) {
+            btn.classList.add('confirming');
+            btn.textContent = 'SURE?';
+            if (clearConfirmTimer) clearTimeout(clearConfirmTimer);
+            clearConfirmTimer = setTimeout(resetClearConfirm, 2800);
+          } else {
+            clearScores();
+            resetClearConfirm();
+            renderHighScoreList();
+          }
+        });
+
+        // Double-tap safety on in-game exit button (← -> EXIT?)
         document.getElementById('btn-game-exit').addEventListener('click', () => {
           audio.playClick();
+          const exitBtn = document.getElementById('btn-game-exit');
+          if (!exitBtn.classList.contains('confirming')) {
+            exitBtn.classList.add('confirming');
+            exitBtn.textContent = 'EXIT?';
+            if (exitConfirmTimer) clearTimeout(exitConfirmTimer);
+            exitConfirmTimer = setTimeout(resetExitConfirm, 2500);
+            return;
+          }
+          clearManagedTimeouts();
+          resetExitConfirm();
+          document.getElementById('pause-overlay').classList.remove('open');
           game.phase = 'idle';
           setControlsLocked(false);
+          updateCueHighlight();
           document.getElementById('final-stretch-banner').classList.remove('show');
           showScreen('menu');
         });
+
+        document.getElementById('pause-overlay').addEventListener('click', () => {
+          audio.playClick();
+          resumeGameFromPause();
+        });
+
         document.getElementById('btn-result-back').addEventListener('click', () => {
           audio.playClick();
           showScreen('menu');
@@ -4088,6 +4414,10 @@
         document.getElementById('btn-result-highscore').addEventListener('click', () => {
           audio.playClick();
           showScreen('highscore');
+        });
+        document.getElementById('btn-result-poster').addEventListener('click', () => {
+          audio.playClick();
+          openScreenshotMode(true);
         });
         document.getElementById('btn-result-restart').addEventListener('click', () => {
           audio.playClick();
@@ -4101,7 +4431,6 @@
           });
         }
 
-        // Responsive A / JUMP / B Arcade Controls (instant pointerdown + visual press state)
         const bindControlBtn = (id, handler) => {
           const el = document.getElementById(id);
           if (!el) return;
@@ -4120,22 +4449,41 @@
         bindControlBtn('ctrl-b', () => handleStepInput('B'));
         bindControlBtn('ctrl-jump', () => handleJumpInput());
 
-        // Desktop Keyboard Support
+        // Desktop Keyboard Support with .pressed visual feedback
+        const keyToBtnId = (code) => {
+          if (code === 'KeyA' || code === 'ArrowLeft') return 'ctrl-a';
+          if (code === 'KeyB' || code === 'KeyD' || code === 'ArrowRight') return 'ctrl-b';
+          if (code === 'Space' || code === 'ArrowUp' || code === 'KeyW') return 'ctrl-jump';
+          return null;
+        };
+
         window.addEventListener('keydown', (e) => {
           if (currentScreen !== 'game' || e.repeat) return;
-          if (e.code === 'KeyA' || e.code === 'ArrowLeft') {
-            e.preventDefault();
-            handleStepInput('A');
-          } else if (e.code === 'KeyB' || e.code === 'KeyD' || e.code === 'ArrowRight') {
-            e.preventDefault();
-            handleStepInput('B');
-          } else if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
-            e.preventDefault();
-            handleJumpInput();
+          const btnId = keyToBtnId(e.code);
+          if (!btnId) return;
+          e.preventDefault();
+          const btn = document.getElementById(btnId);
+          if (btn) btn.classList.add('pressed');
+          if (btnId === 'ctrl-a') handleStepInput('A');
+          else if (btnId === 'ctrl-b') handleStepInput('B');
+          else if (btnId === 'ctrl-jump') handleJumpInput();
+        });
+
+        window.addEventListener('keyup', (e) => {
+          const btnId = keyToBtnId(e.code);
+          if (!btnId) return;
+          const btn = document.getElementById(btnId);
+          if (btn) btn.classList.remove('pressed');
+        });
+
+        // visibilitychange auto-pause for backgrounded tabs & locked screens
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) {
+            pauseGameForVisibility();
           }
         });
 
-        // Mobile Pinch & Double-Tap Zoom Lockdown (exempting controls & leaderboard scroll)
+        // Mobile Pinch & Double-Tap Zoom Lockdown
         let lastTouchEnd = 0;
         document.addEventListener('touchend', (e) => {
           if (e.target && e.target.closest('.ctrl-btn, .leaderboard-list')) return;
@@ -4156,7 +4504,6 @@
           document.addEventListener(evt, (e) => e.preventDefault(), { passive: false });
         });
 
-        // Responsive Canvas & Fullscreen Resize Handlers
         const handleViewportResize = () => {
           resizeSnow();
           if (currentScreen === 'game') resizeGameCanvas();
@@ -4183,3 +4530,4 @@
   </script>
 </body>
 </html>
+```
