@@ -7,6 +7,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#050814" />
+  <meta name="apple-mobile-web-app-title" content="Santa Run" />
+  <link id="pwa-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%230c1438'/%3E%3Ccircle cx='96' cy='96' r='74' fill='%23172042' stroke='%237ef9ff' stroke-width='6'/%3E%3Cpath d='M52 104 Q96 42 140 104 Z' fill='%23e63946'/%3E%3Crect x='46' y='98' width='100' height='22' rx='11' fill='%23f8fafc'/%3E%3Ccircle cx='138' cy='70' r='16' fill='%23f8fafc'/%3E%3Ctext x='96' y='154' font-family='Courier New,monospace' font-weight='900' font-size='28' fill='%23ffd43b' text-anchor='middle'%3ESANTA%3C/text%3E%3C/svg%3E" />
+  <link id="pwa-manifest" rel="manifest" />
   <title>Tobys Santa Run</title>
   <style>
     :root {
@@ -1291,8 +1294,8 @@
     <!-- Ambient Falling Snow -->
     <canvas id="bg-snow"></canvas>
 
-    <!-- Persistent 4-State Sound Cycle Toggle (Loop 1 -> Loop 2 -> Loop 3 -> Off) -->
-    <button id="mute-btn" type="button" aria-label="Cycle Music Track">♫ 1</button>
+    <!-- Persistent 5-State Sound Cycle Toggle (Loop 1 -> Loop 2 -> Loop 3 -> Loop 4 -> Off) -->
+    <button id="mute-btn" type="button" aria-label="Cycle Music Track (4 Songs + Off)">♫ 1</button>
 
     <!-- Floating Track Toast -->
     <div id="music-toast" role="status" aria-live="polite"></div>
@@ -1642,14 +1645,14 @@
       ];
 
       /* =========================================================================
-         3. 3-SONG 128-STEP AMIGA MOD MUSIC ENGINE + SFX
+         3. 4-SONG 128-STEP AMIGA MOD MUSIC ENGINE + SFX
          ========================================================================= */
       const NOTE_FREQ = {
-        C2: 65.41,  D2: 73.42,  E2: 82.41,  F2: 87.31,  Fs2: 92.50, G2: 98.00,  Gs2: 103.83, A2: 110.00, Bb2: 116.54, B2: 123.47,
-        C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, Fs3: 185.00, G3: 196.00, Gs3: 207.65, A3: 220.00, Bb3: 233.08, B3: 246.94,
-        C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, Fs4: 369.99, G4: 392.00, Gs4: 415.30, A4: 440.00, Bb4: 466.16, B4: 493.88,
-        C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, Fs5: 739.99, G5: 783.99, Gs5: 830.61, A5: 880.00, Bb5: 932.33, B5: 987.77,
-        C6: 1046.50, D6: 1174.66, E6: 1318.51
+        C2: 65.41,  Cs2: 69.30,  D2: 73.42,  Ds2: 77.78,  E2: 82.41,  F2: 87.31,  Fs2: 92.50,  G2: 98.00,  Gs2: 103.83, A2: 110.00, Bb2: 116.54, B2: 123.47,
+        C3: 130.81, Cs3: 138.59, D3: 146.83, Ds3: 155.56, E3: 164.81, F3: 174.61, Fs3: 185.00, G3: 196.00, Gs3: 207.65, A3: 220.00, Bb3: 233.08, B3: 246.94,
+        C4: 261.63, Cs4: 277.18, D4: 293.66, Ds4: 311.13, E4: 329.63, F4: 349.23, Fs4: 369.99, G4: 392.00, Gs4: 415.30, A4: 440.00, Bb4: 466.16, B4: 493.88,
+        C5: 523.25, Cs5: 554.37, D5: 587.33, Ds5: 622.25, E5: 659.25, F5: 698.46, Fs5: 739.99, G5: 783.99, Gs5: 830.61, A5: 880.00, Bb5: 932.33, B5: 987.77,
+        C6: 1046.50, Cs6: 1108.73, D6: 1174.66, E6: 1318.51, Fs6: 1479.98
       };
 
       const parseSteps = (str) => str.trim().split(/\s+/).map((v) => (v === '.' ? null : v));
@@ -1801,6 +1804,56 @@
             K . . . . . . . S . . . . . T .
             K . . . K . . . S . . . . . . .
           `)
+        },
+        {
+          // Song 4: Inspired by Edvard Grieg's "I Dovregubbens hall" (B minor -> F# major -> roaring climax)
+          label: '♫ 4',
+          title: '♫ 4: DOVREGUBBENS HALL',
+          bpm: 122,
+          leadType: 'mountain',
+          accompType: 'pizz',
+          bassType: 'timpani',
+          percType: 'hall',
+          lead: parseSteps(`
+            B3 . Cs4 . D4 . E4 . Fs4 . D4 . Fs4 . . .
+            F4 . Cs4 . F4 . . . E4 . C4 . E4 . . .
+            B3 . Cs4 . D4 . E4 . Fs4 . D4 . Fs4 . B4 .
+            A4 . Fs4 . D4 . Fs4 . A4 . . . . . . .
+            Fs4 . Gs4 . Bb4 . B4 . Cs5 . Bb4 . Cs5 . . .
+            D5 . B4 . D5 . . . Cs5 . Bb4 . Cs5 . . .
+            B4 . Cs5 . D5 . E5 . Fs5 . D5 . Fs5 . B5 .
+            A5 . Fs5 . D5 . Fs5 . B4 . . . B5 . . .
+          `),
+          accomp: parseSteps(`
+            . . Fs3 . . . D4 . . . Fs3 . . . D4 .
+            . . Cs4 . . . F3 . . . C4 . . . E3 .
+            . . Fs3 . . . D4 . . . Fs3 . . . D4 .
+            . . A3 . . . D4 . . . A3 . Fs3 . D3 .
+            . . Cs4 . . . Fs4 . . . Cs4 . . . Fs4 .
+            . . D4 . . . B3 . . . Cs4 . Fs4 . Cs4 .
+            D4 . Fs4 . D4 . Fs4 . D4 . Fs4 . D4 . Fs4 .
+            D4 . Fs4 . A4 . Fs4 . D4 . Fs4 . B4 . . .
+          `),
+          bass: parseSteps(`
+            B2 . . . Fs2 . . . B2 . . . Fs2 . . .
+            Cs2 . . . F2 . . . C2 . . . E2 . . .
+            B2 . . . Fs2 . . . B2 . . . Fs2 . . .
+            D2 . . . A2 . . . D2 . . . Fs2 . . .
+            Fs2 . . . Cs3 . . . Fs2 . . . Cs3 . . .
+            B2 . . . Fs2 . . . Fs2 . . . Cs3 . . .
+            B2 . Fs2 . B2 . Fs2 . B2 . Fs2 . B2 . Fs2 .
+            D2 . A2 . D2 . Fs2 . B2 . Fs2 . B2 . . .
+          `),
+          perc: parseSteps(`
+            K . . . . . . . K . . . . . . .
+            K . . . . . . . K . . . S . . .
+            K . . . S . . . K . . . S . . .
+            K . . . S . . . K . S . S . . .
+            K . . . S . T . K . . . S . T .
+            K . . . S . T . K . S . S . S S
+            K . T . S . T . K . T . S . T T
+            K . T . S . T . K . S . K . T .
+          `)
         }
       ];
 
@@ -1812,7 +1865,7 @@
           this.sfxGain = null;
           this.echoInput = null;
           this.noiseBuf = null;
-          this.soundMode = 0; // 0: Song 1, 1: Song 2, 2: Song 3, 3: OFF
+          this.soundMode = 0; // 0..SONGS.length-1 = Songs, SONGS.length = OFF
           this.isRunning = false;
           this.schedulerId = null;
           this.nextNoteTime = 0;
@@ -1842,10 +1895,10 @@
             this.masterGain.gain.value = 0.85;
 
             this.musicGain = this.ctx.createGain();
-            this.musicGain.gain.value = this.soundMode === 3 ? 0 : 0.42;
+            this.musicGain.gain.value = this.soundMode === SONGS.length ? 0 : 0.42;
 
             this.sfxGain = this.ctx.createGain();
-            this.sfxGain.gain.value = this.soundMode === 3 ? 0 : 0.65;
+            this.sfxGain.gain.value = this.soundMode === SONGS.length ? 0 : 0.65;
 
             this.echoInput = this.ctx.createGain();
             this.echoInput.gain.value = 0.22;
@@ -1884,7 +1937,7 @@
 
         startMusic() {
           if (!this.ensureContext()) return;
-          if (this.soundMode === 3) return;
+          if (this.soundMode === SONGS.length) return;
           if (!this.isRunning) {
             this.isRunning = true;
             this.nextNoteTime = this.ctx.currentTime + 0.05;
@@ -1906,9 +1959,9 @@
 
         cycleMode() {
           this.ensureContext();
-          this.soundMode = (this.soundMode + 1) % 4;
+          this.soundMode = (this.soundMode + 1) % (SONGS.length + 1);
           const now = this.ctx ? this.ctx.currentTime : 0;
-          if (this.soundMode === 3) {
+          if (this.soundMode === SONGS.length) {
             this.stopMusic();
             if (this.musicGain) this.musicGain.gain.setTargetAtTime(0, now, 0.03);
             if (this.sfxGain) this.sfxGain.gain.setTargetAtTime(0, now, 0.03);
@@ -1946,7 +1999,7 @@
         }
 
         schedule() {
-          if (!this.ctx || !this.isRunning || this.soundMode === 3) return;
+          if (!this.ctx || !this.isRunning || this.soundMode === SONGS.length) return;
           if (this.ctx.state !== 'running') return;
           const song = SONGS[this.soundMode];
           const stepDur = (60 / (song.bpm * this.tempoMult)) / 4;
@@ -1964,24 +2017,29 @@
           const accompNote = song.accomp[idx];
           const bassNote   = song.bass[idx];
           const percHit    = song.perc[idx];
+          const intensity  = idx / 127;
 
           if (leadNote && NOTE_FREQ[leadNote]) {
-            const leadDur = song.leadType === 'brass' ? stepDur * 4.2 : (song.leadType === 'chip' ? stepDur * 1.45 : stepDur * 2.1);
-            this.playLead(NOTE_FREQ[leadNote], t, leadDur, song.leadType);
+            const leadDur = song.leadType === 'brass'
+              ? stepDur * 4.2
+              : (song.leadType === 'mountain'
+                ? stepDur * (1.2 + intensity * 0.7)
+                : (song.leadType === 'chip' ? stepDur * 1.45 : stepDur * 2.1));
+            this.playLead(NOTE_FREQ[leadNote], t, leadDur, song.leadType, intensity);
           }
           if (accompNote && NOTE_FREQ[accompNote]) {
-            this.playAccomp(NOTE_FREQ[accompNote], t, stepDur * 1.35, song.accompType);
+            this.playAccomp(NOTE_FREQ[accompNote], t, stepDur * 1.35, song.accompType, intensity);
           }
           if (bassNote && NOTE_FREQ[bassNote]) {
             const bassDur = song.bassType === 'sub' ? stepDur * 6.5 : (song.bassType === 'octave' ? stepDur * 1.25 : stepDur * 2.2);
-            this.playBass(NOTE_FREQ[bassNote], t, bassDur, song.bassType);
+            this.playBass(NOTE_FREQ[bassNote], t, bassDur, song.bassType, intensity);
           }
           if (percHit) {
-            this.playPerc(percHit, t, song.percType);
+            this.playPerc(percHit, t, song.percType, intensity);
           }
         }
 
-        playLead(freq, t, dur, type) {
+        playLead(freq, t, dur, type, intensity = 0.5) {
           const ctx = this.ctx;
           const g = ctx.createGain();
           if (type === 'flute') {
@@ -2032,6 +2090,37 @@
             this.connectToMusic(g, -0.15, false);
             o1.start(t); o2.start(t);
             o1.stop(t + dur + 0.02); o2.stop(t + dur + 0.02);
+          } else if (type === 'mountain') {
+            // Track 4: Reedy orchestral bassoon + 16-bit square/sawtooth blend with dynamic 8-bar crescendo
+            const o1 = ctx.createOscillator();
+            const o2 = ctx.createOscillator();
+            const o2g = ctx.createGain();
+            const flt = ctx.createBiquadFilter();
+            o1.type = 'sawtooth';
+            o2.type = 'square';
+            o1.frequency.setValueAtTime(freq, t);
+            o2.frequency.setValueAtTime(freq * 1.003, t);
+            o2g.gain.setValueAtTime(0.28 + intensity * 0.35, t);
+
+            flt.type = 'lowpass';
+            flt.Q.value = 2.4 + intensity * 2.2;
+            const startCut = 650 + intensity * 2900;
+            flt.frequency.setValueAtTime(startCut, t);
+            flt.frequency.exponentialRampToValueAtTime(Math.max(280, startCut * 0.42), t + dur);
+
+            const peakVol = 0.13 + intensity * 0.15;
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.linearRampToValueAtTime(peakVol, t + 0.012);
+            g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+
+            o1.connect(flt);
+            o2.connect(o2g);
+            o2g.connect(flt);
+            flt.connect(g);
+            this.connectToMusic(g, -0.18, true);
+
+            o1.start(t); o2.start(t);
+            o1.stop(t + dur + 0.03); o2.stop(t + dur + 0.03);
           } else {
             const o1 = ctx.createOscillator();
             const o2 = ctx.createOscillator();
@@ -2058,7 +2147,7 @@
           }
         }
 
-        playAccomp(freq, t, dur, type) {
+        playAccomp(freq, t, dur, type, intensity = 0.5) {
           const ctx = this.ctx;
           const osc = ctx.createOscillator();
           const flt = ctx.createBiquadFilter();
@@ -2092,6 +2181,32 @@
             this.connectToMusic(g, 0.38, true);
             osc.start(t);
             osc.stop(t + dur * 1.3);
+          } else if (type === 'pizz') {
+            // Track 4: Crisp plucked staccato string pizzicato panned right with hall echo
+            const o2 = ctx.createOscillator();
+            osc.type = 'triangle';
+            o2.type = 'sawtooth';
+            osc.frequency.setValueAtTime(freq, t);
+            o2.frequency.setValueAtTime(freq * 2, t);
+            const o2g = ctx.createGain();
+            o2g.gain.setValueAtTime(0.22 + intensity * 0.2, t);
+
+            flt.type = 'lowpass';
+            flt.frequency.setValueAtTime(1600 + intensity * 1800, t);
+            flt.frequency.exponentialRampToValueAtTime(340, t + dur * 0.7);
+
+            const peakVol = 0.11 + intensity * 0.11;
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.linearRampToValueAtTime(peakVol, t + 0.005);
+            g.gain.exponentialRampToValueAtTime(0.001, t + dur * 0.72);
+
+            osc.connect(flt);
+            o2.connect(o2g);
+            o2g.connect(flt);
+            flt.connect(g);
+            this.connectToMusic(g, 0.36, true);
+            osc.start(t); o2.start(t);
+            osc.stop(t + dur * 0.8); o2.stop(t + dur * 0.8);
           } else {
             osc.type = 'sawtooth';
             osc.frequency.setValueAtTime(freq, t);
@@ -2109,7 +2224,7 @@
           }
         }
 
-        playBass(freq, t, dur, type) {
+        playBass(freq, t, dur, type, intensity = 0.5) {
           const ctx = this.ctx;
           const osc = ctx.createOscillator();
           const flt = ctx.createBiquadFilter();
@@ -2133,6 +2248,19 @@
             g.gain.linearRampToValueAtTime(0.32, t + 0.04);
             g.gain.setValueAtTime(0.26, t + dur * 0.7);
             g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          } else if (type === 'timpani') {
+            // Track 4: Deep resonant pitched timpani + bowed contrabass thump
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq * 1.12, t);
+            osc.frequency.exponentialRampToValueAtTime(freq, t + 0.055);
+            flt.type = 'lowpass';
+            flt.Q.value = 1.8;
+            flt.frequency.setValueAtTime(320 + intensity * 380, t);
+            flt.frequency.exponentialRampToValueAtTime(140, t + dur);
+            const peakVol = 0.24 + intensity * 0.18;
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.linearRampToValueAtTime(peakVol, t + 0.008);
+            g.gain.exponentialRampToValueAtTime(0.001, t + dur);
           } else {
             osc.type = 'triangle';
             osc.frequency.setValueAtTime(freq, t);
@@ -2144,12 +2272,12 @@
           }
           osc.connect(flt);
           flt.connect(g);
-          this.connectToMusic(g, 0.0, false);
+          this.connectToMusic(g, 0.0, type === 'timpani');
           osc.start(t);
           osc.stop(t + dur + 0.03);
         }
 
-        playPerc(hit, t, type) {
+        playPerc(hit, t, type, intensity = 0.5) {
           const ctx = this.ctx;
           if (hit === 'K') {
             const osc = ctx.createOscillator();
@@ -2165,6 +2293,12 @@
               osc.frequency.exponentialRampToValueAtTime(36, t + 0.24);
               g.gain.setValueAtTime(0.38, t);
               g.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+            } else if (type === 'hall') {
+              // Booming cavernous orchestral bass drum / timpani
+              osc.frequency.setValueAtTime(105 + intensity * 25, t);
+              osc.frequency.exponentialRampToValueAtTime(38, t + 0.22);
+              g.gain.setValueAtTime(0.2 + intensity * 0.24, t);
+              g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
             } else {
               osc.frequency.setValueAtTime(135, t);
               osc.frequency.exponentialRampToValueAtTime(62, t + 0.08);
@@ -2172,9 +2306,9 @@
               g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
             }
             osc.connect(g);
-            this.connectToMusic(g, 0.0, type === 'epic');
+            this.connectToMusic(g, 0.0, type === 'epic' || type === 'hall');
             osc.start(t);
-            osc.stop(t + (type === 'epic' ? 0.28 : 0.13));
+            osc.stop(t + (type === 'epic' || type === 'hall' ? 0.28 : 0.13));
           } else if (hit === 'S' && this.noiseBuf) {
             const src = ctx.createBufferSource();
             src.buffer = this.noiseBuf;
@@ -2190,6 +2324,12 @@
               flt.frequency.setValueAtTime(3200, t);
               g.gain.setValueAtTime(0.24, t);
               g.gain.exponentialRampToValueAtTime(0.001, t + 0.19);
+            } else if (type === 'hall') {
+              // Crisp orchestral snare with hall echo
+              flt.type = 'bandpass';
+              flt.frequency.setValueAtTime(1950 + intensity * 600, t);
+              g.gain.setValueAtTime(0.1 + intensity * 0.16, t);
+              g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
             } else {
               flt.type = 'bandpass';
               flt.frequency.setValueAtTime(1100, t);
@@ -2198,7 +2338,7 @@
             }
             src.connect(flt);
             flt.connect(g);
-            this.connectToMusic(g, 0.12, type === 'epic');
+            this.connectToMusic(g, 0.12, type === 'epic' || type === 'hall');
             src.start(t);
             src.stop(t + 0.2);
           } else if (hit === 'T' && this.noiseBuf) {
@@ -2206,21 +2346,23 @@
             src.buffer = this.noiseBuf;
             const flt = ctx.createBiquadFilter();
             flt.type = 'highpass';
-            flt.frequency.setValueAtTime(type === 'arcade' ? 6800 : 5200, t);
+            flt.frequency.setValueAtTime(type === 'arcade' ? 6800 : (type === 'hall' ? 4200 : 5200), t);
             const g = ctx.createGain();
-            g.gain.setValueAtTime(type === 'arcade' ? 0.09 : 0.06, t);
-            g.gain.exponentialRampToValueAtTime(0.001, t + (type === 'epic' ? 0.11 : 0.05));
+            const tVol = type === 'arcade' ? 0.09 : (type === 'hall' ? (0.07 + intensity * 0.12) : 0.06);
+            const tDur = type === 'hall' ? 0.18 : (type === 'epic' ? 0.11 : 0.05);
+            g.gain.setValueAtTime(tVol, t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + tDur);
             src.connect(flt);
             flt.connect(g);
-            this.connectToMusic(g, -0.18, type === 'epic');
+            this.connectToMusic(g, -0.18, type === 'epic' || type === 'hall');
             src.start(t);
-            src.stop(t + 0.12);
+            src.stop(t + tDur + 0.02);
           }
         }
 
         // ---- SFX ----
         playClick() {
-          if (this.soundMode === 3 || !this.ensureContext()) return;
+          if (this.soundMode === SONGS.length || !this.ensureContext()) return;
           const t = this.ctx.currentTime;
           const o = this.ctx.createOscillator();
           const g = this.ctx.createGain();
@@ -2234,7 +2376,7 @@
         }
 
         playPickup(isGlogg) {
-          if (this.soundMode === 3 || !this.ensureContext()) return;
+          if (this.soundMode === SONGS.length || !this.ensureContext()) return;
           const t = this.ctx.currentTime;
           const freqs = isGlogg ? [523.25, 659.25, 783.99, 1046.50] : [880, 1174.66];
           freqs.forEach((f, idx) => {
@@ -2251,7 +2393,7 @@
         }
 
         playCountdown(isGo) {
-          if (this.soundMode === 3 || !this.ensureContext()) return;
+          if (this.soundMode === SONGS.length || !this.ensureContext()) return;
           const t = this.ctx.currentTime;
           const o = this.ctx.createOscillator();
           const g = this.ctx.createGain();
@@ -2265,7 +2407,7 @@
         }
 
         playJump(isDouble) {
-          if (this.soundMode === 3 || !this.ensureContext()) return;
+          if (this.soundMode === SONGS.length || !this.ensureContext()) return;
           const t = this.ctx.currentTime;
           const o = this.ctx.createOscillator();
           const g = this.ctx.createGain();
@@ -2280,7 +2422,7 @@
         }
 
         playMisstep() {
-          if (this.soundMode === 3 || !this.ensureContext()) return;
+          if (this.soundMode === SONGS.length || !this.ensureContext()) return;
           const t = this.ctx.currentTime;
           const o = this.ctx.createOscillator();
           const g = this.ctx.createGain();
@@ -2294,7 +2436,7 @@
         }
 
         playOoohrHo() {
-          if (this.soundMode === 3 || !this.ensureContext()) return;
+          if (this.soundMode === SONGS.length || !this.ensureContext()) return;
           const ctx = this.ctx;
           const t = ctx.currentTime;
 
@@ -2333,7 +2475,7 @@
         }
 
         playWindGust(dur) {
-          if (this.soundMode === 3 || !this.ensureContext() || !this.noiseBuf) return;
+          if (this.soundMode === SONGS.length || !this.ensureContext() || !this.noiseBuf) return;
           const ctx = this.ctx;
           const t = ctx.currentTime;
           const d = Math.min(2.8, Math.max(1.2, dur || 2.2));
@@ -2362,7 +2504,7 @@
         }
 
         playFanfare(isRecord) {
-          if (this.soundMode === 3 || !this.ensureContext()) return;
+          if (this.soundMode === SONGS.length || !this.ensureContext()) return;
           const ctx = this.ctx;
           const t = ctx.currentTime;
           const notes = isRecord
@@ -4303,7 +4445,7 @@
         const unlock = () => {
           requestMobileFullscreen();
           audio.ensureContext();
-          if (audio.soundMode !== 3) audio.startMusic();
+          if (audio.soundMode !== SONGS.length) audio.startMusic();
           window.removeEventListener('pointerdown', unlock, true);
           window.removeEventListener('touchstart', unlock, true);
           window.removeEventListener('keydown', unlock, true);
@@ -4515,6 +4657,37 @@
       }
 
       window.onload = function () {
+        // Inline PWA Web App Manifest (Blob URL with inline SVG icon data URI)
+        try {
+          const svgIcon =
+            "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E" +
+            "%3Crect width='192' height='192' rx='36' fill='%230c1438'/%3E" +
+            "%3Ccircle cx='96' cy='96' r='74' fill='%23172042' stroke='%237ef9ff' stroke-width='6'/%3E" +
+            "%3Cpath d='M52 104 Q96 42 140 104 Z' fill='%23e63946'/%3E" +
+            "%3Crect x='46' y='98' width='100' height='22' rx='11' fill='%23f8fafc'/%3E" +
+            "%3Ccircle cx='138' cy='70' r='16' fill='%23f8fafc'/%3E" +
+            "%3Ctext x='96' y='154' font-family='Courier New,monospace' font-weight='900' font-size='28' fill='%23ffd43b' text-anchor='middle'%3ESANTA%3C/text%3E" +
+            "%3C/svg%3E";
+          const manifest = {
+            name: 'Tobys Santa Run',
+            short_name: 'Santa Run',
+            display: 'standalone',
+            orientation: 'portrait',
+            background_color: '#050814',
+            theme_color: '#050814',
+            start_url: '.',
+            icons: [
+              { src: svgIcon, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+              { src: svgIcon, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+            ]
+          };
+          const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+          const manifestLink = document.getElementById('pwa-manifest');
+          if (manifestLink) {
+            manifestLink.href = URL.createObjectURL(manifestBlob);
+          }
+        } catch (_) {}
+
         initWorldDecor();
         initGameLogo();
         buildCharGrid();
